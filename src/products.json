@@ -79,8 +79,7 @@
   "img": "assets/img/recorte/filtro-para-conteiner-para-esterilizacao-retangular.webp",
   "featured": false,
   "tags": [
-   "Vapor",
-   "Indicador Tipo 1"
+   "Vapor"
   ],
   "source": "https://www.grafmed.ind.br/product-page/cópia-de-filtro-para-contêiner-para-esterilização-retangular",
   "imgs": [
@@ -252,8 +251,7 @@
   "img": "assets/img/recorte/etiqueta-colorida-para-esterilizacao.webp",
   "featured": false,
   "tags": [
-   "Vapor",
-   "Indicador Tipo 1"
+   "Vapor"
   ],
   "source": "https://www.grafmed.ind.br/product-page/etiqueta-colorida-para-esterilização",
   "imgs": [
@@ -325,8 +323,7 @@
   "img": "assets/img/recorte/etiqueta-duplo-uso-para-esterilizacao.webp",
   "featured": false,
   "tags": [
-   "VPPH",
-   "Indicador Tipo 1"
+   "VPPH"
   ],
   "source": "https://www.grafmed.ind.br/product-page/etiqueta-dupla-camada-adesiva",
   "imgs": [
@@ -383,11 +380,11 @@
    ],
    [
     "Medidas e formatos",
-    "Oferecemos uma ampla gama de medidas padrão para atender às diversas necessidades de embalagens e impressoras.\n18mm x 61mm\n21mm x 70mm\n35mm x 70mm\n35mm x 80mm\n35mm x 90mm\n50mm x 70mm\n50mm x 90mm\n75mm x 100mm\n90mm x 90mm"
+    "Medidas padrão.\n50mm x 90mm\n70mm x 35mm"
    ],
    [
     "Especificações técnicas",
-    "Característica :: Especificação\nCódigo Base :: 111010000\nMétodo de Esterilização :: Autoclave a Vapor\nIndicador Químico :: Tipo 1\nMudança de Cor :: De Rosa para Marrom/Preto\nTemperatura Suportada :: Até 150∘C\nAdesivo :: Desenvolvido para suportar vácuo\nConformidade :: RDC-15 (Artigos 83, 84, 85)"
+    "Característica :: Especificação\nMétodo de Esterilização :: Autoclave a Vapor\nIndicador Químico :: Tipo 1\nMudança de Cor :: De Rosa para Marrom/Preto\nTemperatura Suportada :: Até 134 °C\nAdesivo :: Suporta esterilização a vapor\nConformidade :: RDC-15 (Artigos 83, 84, 85)"
    ],
    [
     "Registro M.S.",
@@ -397,8 +394,7 @@
   "img": "assets/img/recorte/etiqueta-duplo-uso-para-esterilizacao-a-vapor.webp",
   "featured": true,
   "tags": [
-   "Vapor",
-   "Indicador Tipo 1"
+   "Vapor"
   ],
   "source": "https://www.grafmed.ind.br/product-page/etiqueta-duplo-uso-para-esterilização-a-vapor",
   "imgs": [
@@ -752,8 +748,7 @@
   "img": "assets/img/recorte/filtro-circular-de-papel-hidrofobo-para-containers.webp",
   "featured": false,
   "tags": [
-   "Vapor",
-   "Indicador Tipo 1"
+   "Vapor"
   ],
   "source": "https://www.grafmed.ind.br/product-page/filtro-circular-de-papel-hidrófobo-para-containers",
   "imgs": [
@@ -1126,13 +1121,14 @@
     "Formato compacto para bancada, leitura rápida pela equipe."
    ]
   ],
-  "img": "assets/img/recorte/etiqueta-duplo-uso-grafdental.webp",
+  "img": "assets/img/indicador/dental-antes.webp",
   "featured": false,
   "tags": [
    "Vapor"
   ],
   "source": "",
   "imgs": [
+   "assets/img/indicador/dental-antes.webp",
    "assets/img/recorte/etiqueta-duplo-uso-grafdental.webp",
    "assets/img/galeria/etiqueta-duplo-uso-grafdental-0.webp",
    "assets/img/galeria/etiqueta-duplo-uso-grafdental-1.webp",
@@ -1407,9 +1403,7 @@
    "assets/img/galeria/etiqueta-grafdental-branca-0.webp"
   ],
   "featured": false,
-  "tags": [
-   "Indicador Tipo 1"
-  ],
+  "tags": [],
   "source": ""
  },
  {

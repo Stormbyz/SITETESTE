@@ -77,8 +77,8 @@ window.GM_DESTAQUES = {
         {
           "x": 24,
           "y": 68,
-          "titulo": "Até 19 cores",
-          "texto": "Diversos padrões para segregar caixas e especialidades."
+          "titulo": "Diversas cores e padronagens",
+          "texto": "Para segregar caixas e especialidades."
         },
         {
           "x": 52,

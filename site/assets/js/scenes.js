@@ -16,8 +16,9 @@
   /* ---------- Arte da etiqueta CME (fiel à etiqueta duplo uso grafMED) ---------- */
   const LABEL = { W: 2048, H: 1120, stripeX: 150, stripeW: 74 };
   const PINK = '#E06B8B', BROWN = '#4E2A16', BLUE = '#1D4F9E', LINE = '#9DB3DA';
+  const AZUL = '#3F7FD6'; // faixa da grafDENTAL antes do processo (azul para marrom)
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-  function drawLabel(cv, stripe = PINK, { brand = 'CME', scale = 1 } = {}) {
+  function drawLabel(cv, stripe = PINK, { brand = 'CME', scale = 1, start = stripe } = {}) {
     const W = LABEL.W * scale, H = LABEL.H * scale;
     cv.width = W; cv.height = H;
     const c = cv.getContext('2d');
@@ -30,11 +31,11 @@
     // faixa indicadora com textura de tinta
     const sx = LABEL.stripeX, sw = LABEL.stripeW;
     c.fillStyle = stripe; c.fillRect(sx, 0, sw, h);
-    for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(${stripe === PINK ? '255,255,255' : '0,0,0'},${Math.random() * 0.08})`; c.fillRect(sx + Math.random() * sw, Math.random() * h, 2 + Math.random() * 3, 2 + Math.random() * 3); }
+    for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(${stripe !== BROWN ? '255,255,255' : '0,0,0'},${Math.random() * 0.08})`; c.fillRect(sx + Math.random() * sw, Math.random() * h, 2 + Math.random() * 3, 2 + Math.random() * 3); }
     c.restore();
     // textos verticais da coluna do indicador
     c.fillStyle = BLUE;
-    c.save(); c.translate(95, h - 60); c.rotate(-Math.PI / 2); c.font = `600 34px ${FONT}`; c.fillText('Rosa/Rose', 0, 0); c.fillText('→', 230, 0); c.fillText('Marrom/Brown', 300, 0); c.restore();
+    c.save(); c.translate(95, h - 60); c.rotate(-Math.PI / 2); c.font = `600 34px ${FONT}`; const antes = start === AZUL ? 'Azul/Blue' : 'Rosa/Rose'; c.fillText(antes, 0, 0); c.fillText('→', 230, 0); c.fillText('Marrom/Brown', 300, 0); c.restore();
     c.save(); c.translate(275, h - 60); c.rotate(-Math.PI / 2); c.font = `700 32px ${FONT}`; c.fillText('AUTOCLAVE A VAPOR', 0, 0); c.restore();
     // corpo
     c.fillStyle = BLUE; c.font = `800 92px ${FONT}`; c.fillText(brand, 340, 168);
@@ -73,28 +74,22 @@
     el.prepend(r.domElement);
     return r;
   };
-  const softShadow = (w = 4, h = 1.2, a = 0.35) => {
-    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
-    const c = cv.getContext('2d'); const g = c.createRadialGradient(128, 64, 4, 128, 64, 124);
-    g.addColorStop(0, `rgba(120,50,0,${a})`); g.addColorStop(1, 'rgba(120,50,0,0)');
-    c.fillStyle = g; c.fillRect(0, 0, 256, 128);
-    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: new T.CanvasTexture(cv), transparent: true, depthWrite: false }));
-    m.rotation.x = -Math.PI / 2; return m;
-  };
+  // Mapa de ajustes v4 (DC3): sem sombra sob os produtos; mantém a assinatura e devolve um nó vazio
+  const softShadow = () => new T.Object3D();
 
   /* ---------- 1. Etiqueta 3D com indicador químico ---------- */
   function indicator(root) {
     const stage = $('[data-ind-stage]', root);
     const pull = $('[data-pull]', root);
     const track = $('[data-track]', root);
-    const line = $('[data-sweep-line]', root);
     const temp = $('[data-ind-temp]', root);
     const status = $('[data-ind-status]', root);
     const bar = $('[data-ind-bar]', root);
     let p = 0, target = 0;
-    // texturas
-    const pinkCv = drawLabel(document.createElement('canvas'), PINK);
-    const brownCv = drawLabel(document.createElement('canvas'), BROWN);
+    // texturas (grafDENTAL: faixa azul antes do processo)
+    const START = root.dataset.indColor === 'azul' ? AZUL : PINK;
+    const pinkCv = drawLabel(document.createElement('canvas'), START);
+    const brownCv = drawLabel(document.createElement('canvas'), BROWN, { start: START });
     const comp = document.createElement('canvas'); comp.width = LABEL.W; comp.height = LABEL.H;
     const cc = comp.getContext('2d');
     const strip = document.createElement('canvas'); strip.width = LABEL.stripeW + 40; strip.height = LABEL.H;
@@ -115,7 +110,7 @@
         cc.drawImage(strip, x0, 0);
       }
     };
-    const msgs = ['Arraste a linha para a direita para iniciar o ciclo a vapor.', 'Aquecendo a câmara da autoclave.', 'Esterilizando: o indicador está reagindo.', 'Quase lá: a faixa escurece.', 'Ciclo concluído. Faixa marrom: material processado e rastreado.'];
+    const msgs = ['Arraste o controle para a direita para iniciar o ciclo a vapor.', 'Aquecendo a câmara da autoclave.', 'Esterilizando: o indicador está reagindo.', 'Quase lá: a faixa escurece.', 'Ciclo concluído. Faixa marrom: material processado e rastreado.'];
     const ui = () => {
       const deg = Math.round(p < 0.15 ? 25 + p * 300 : Math.min(134, 70 + p * 80));
       temp.textContent = `${deg} °C`;
@@ -125,7 +120,6 @@
       root.classList.toggle('done', i === 4);
       bar.style.setProperty('--p', p);
       track.style.setProperty('--p', p);
-      { const tr = track.getBoundingClientRect(), sr = stage.getBoundingClientRect(); line.style.left = `${tr.left - sr.left + p * tr.width}px`; line.classList.toggle('past', p > 0.5); }
       pull.setAttribute('aria-valuenow', Math.round(p * 100));
     };
 
@@ -240,7 +234,7 @@
     };
     onVisible(root, (v) => { if (v && !running) { running = true; t0 = performance.now(); requestAnimationFrame(frame); } else if (!v) running = false; });
     const start = () => { compose(); tex.needsUpdate = true; ui(); };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { pinkCv && drawLabel(pinkCv, PINK); drawLabel(brownCv, BROWN); lastP = -1; start(); }); else start();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { pinkCv && drawLabel(pinkCv, START); drawLabel(brownCv, BROWN, { start: START }); lastP = -1; start(); }); else start();
     // demonstração automática uma vez, quando a seção aparece
     let demo = false;
     onVisible(root, (v) => { if (v && !demo && !reduce) { demo = true; setTimeout(() => { if (target === 0) { target = 0.35; setTimeout(() => { if (target === 0.35) target = 0; }, 1600); } }, 900); } });
@@ -252,7 +246,7 @@
     micropore: { nome: 'Micropore', cor: 0xf4efe6, rough: 0.9, peca: 'retangulo' },
     feltro: { nome: 'Feltro', cor: 0x8a6a52, rough: 1, peca: 'disco' },
     espuma: { nome: 'Espuma técnica', cor: 0x4f86c6, rough: 0.85, peca: 'quadrado' },
-    silicone: { nome: 'Silicone', cor: 0xf29727, rough: 0.35, peca: 'disco' },
+    silicone: { nome: 'Silicone', cor: 0xff9100, rough: 0.35, peca: 'disco' },
   };
   function conversion(root) {
     const stage = $('[data-conv-stage]', root) || root;
@@ -288,12 +282,12 @@
     // esteira
     const belt = new T.Mesh(new T.BoxGeometry(9, 0.18, 1.6), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }));
     belt.position.set(1.4, -0.86, 0); scene.add(belt);
-    const beltEdge = new T.Mesh(new T.BoxGeometry(9, 0.06, 1.64), new T.MeshStandardMaterial({ color: 0xf29727, roughness: 0.5 }));
+    const beltEdge = new T.Mesh(new T.BoxGeometry(9, 0.06, 1.64), new T.MeshStandardMaterial({ color: 0xff9100, roughness: 0.5 }));
     beltEdge.position.set(1.4, -0.97, 0); scene.add(beltEdge);
     // prensa de corte
     const press = new T.Group();
     const head = new T.Mesh(new T.BoxGeometry(1.2, 0.5, 1.5), new T.MeshStandardMaterial({ color: 0x2b2421, roughness: 0.45, metalness: 0.3 }));
-    const stripe = new T.Mesh(new T.BoxGeometry(1.22, 0.1, 1.52), new T.MeshStandardMaterial({ color: 0xf29727, roughness: 0.4 })); stripe.position.y = 0.12; press.add(stripe);
+    const stripe = new T.Mesh(new T.BoxGeometry(1.22, 0.1, 1.52), new T.MeshStandardMaterial({ color: 0xff9100, roughness: 0.4 })); stripe.position.y = 0.12; press.add(stripe);
     const blade = new T.Mesh(new T.CylinderGeometry(0.34, 0.34, 0.2, 40), new T.MeshStandardMaterial({ color: 0xdedede, metalness: 0.9, roughness: 0.25 }));
     blade.position.y = -0.35; press.add(head, blade);
     const pillarMat = new T.MeshStandardMaterial({ color: 0x3a2e28, roughness: 0.6 });
@@ -308,7 +302,7 @@
     const bottom = new T.Mesh(new T.BoxGeometry(2, 0.06, 1.6), bm);
     const wall = (w, h, d, x, z) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), bm); m.position.set(x, h / 2, z); box.add(m); };
     box.add(bottom); wall(2, 0.7, 0.06, 0, -0.8); wall(2, 0.7, 0.06, 0, 0.8); wall(0.06, 0.7, 1.6, -1, 0); wall(0.06, 0.7, 1.6, 1, 0);
-    const lid = new T.Mesh(new T.PlaneGeometry(1.4, 0.4), new T.MeshBasicMaterial({ color: 0xf29727 })); lid.position.set(0, 0.36, 0.84); box.add(lid);
+    const lid = new T.Mesh(new T.PlaneGeometry(1.4, 0.4), new T.MeshBasicMaterial({ color: 0xff9100 })); lid.position.set(0, 0.36, 0.84); box.add(lid);
     box.position.set(5.2, -0.9, 0); scene.add(box);
     const shadow = softShadow(14, 3.4, 0.25); shadow.position.set(1.4, -1.02, 0); scene.add(shadow);
     // peças cortadas
@@ -416,17 +410,22 @@
     ['input', 'change', 'pointerdown', 'focusin'].forEach((ev) => root.addEventListener(ev, hold));
     root.addEventListener('input', build);
     root.addEventListener('change', build);
-    let rx = 0.15, ry = -0.5, trx = 0.15, try_ = -0.5, drag = null;
+    // Etiqueta flutuante: inclina um pouco ao arrastar (sem giro 360°) e volta à posição de repouso
+    const REST_X = 0.08, REST_Y = -0.18, MAX_Y = 0.5, MAX_X = 0.3;
+    let rx = REST_X, ry = REST_Y, trx = REST_X, try_ = REST_Y, drag = null;
     const cvs = renderer.domElement; cvs.style.touchAction = 'pan-y';
     cvs.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, rx: trx, ry: try_ }; cvs.setPointerCapture(e.pointerId); });
-    cvs.addEventListener('pointermove', (e) => { if (!drag) return; try_ = drag.ry + (e.clientX - drag.x) / 200; trx = clamp(drag.rx + (e.clientY - drag.y) / 300, -0.8, 0.8); });
-    cvs.addEventListener('pointerup', () => { drag = null; });
+    cvs.addEventListener('pointermove', (e) => { if (!drag) return; try_ = clamp(drag.ry + (e.clientX - drag.x) / 400, -MAX_Y, MAX_Y); trx = clamp(drag.rx + (e.clientY - drag.y) / 500, -MAX_X, MAX_X); });
+    const release = () => { drag = null; trx = REST_X; try_ = REST_Y; };
+    cvs.addEventListener('pointerup', release); cvs.addEventListener('pointercancel', release);
     addEventListener('resize', () => { renderer.setSize(stage.clientWidth, stage.clientHeight); cam.aspect = stage.clientWidth / stage.clientHeight; cam.updateProjectionMatrix(); });
     let running = false;
     const frame = (t) => {
       if (!running) return;
-      if (!drag && !reduce && t > idleUntil) try_ += 0.0012;
-      rx += (trx - rx) * 0.1; ry += (try_ - ry) * 0.1;
+      // balanço suave enquanto flutua (sem girar)
+      const sway = drag || reduce ? 0 : Math.sin(t / 2200) * 0.12;
+      const swayX = drag || reduce ? 0 : Math.sin(t / 3100) * 0.04;
+      rx += (trx + swayX - rx) * 0.06; ry += (try_ + sway - ry) * 0.06;
       if (mesh) { mesh.rotation.set(rx, ry, 0); mesh.position.y = reduce ? 0 : Math.sin(t / 1300) * 0.08; }
       renderer.render(scene, cam);
       requestAnimationFrame(frame);

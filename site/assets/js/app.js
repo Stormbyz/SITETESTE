@@ -25,7 +25,7 @@
   const stageHTML = (b) => {
     const layers = (b.camadas || []).map((c, i) => `<img class="layer" src="${ROOT + c.img}" alt="" style="--x:${c.x}%;--y:${c.y}%;--w:${c.w}%;--z:${c.z || 3};--rot:${c.rot || 0}deg;--i:${i}" data-depth="${c.z || 3}">`).join('');
     const pins = (b.selos || []).map((x, i) => `<span class="pin" style="--x:${x.x}%;--y:${x.y}%;--i:${i}" data-depth="6"><i aria-hidden="true"></i>${x.texto}</span>`).join('');
-    return `<div class="stage-floor" aria-hidden="true"></div>${layers}${pins}`;
+    return `${layers}${pins}`;
   };
   const applyBanner = (sec, b) => {
     if (!b) return;
@@ -35,28 +35,7 @@
   };
   $$('[data-banner]').forEach((sec) => applyBanner(sec, B[sec.dataset.banner]));
 
-  /* profundidade 3D das camadas: mouse e rolagem */
-  if (!reduce) {
-    $$('.hero').forEach((hero) => {
-      let mx = 0, my = 0, raf = 0;
-      const move = () => {
-        raf = 0;
-        const sy = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1)));
-        $$('[data-stage]', hero).forEach((st) => {
-          st.style.setProperty('--ry', `${mx * 10}deg`);
-          st.style.setProperty('--rx', `${-my * 8}deg`);
-          $$('[data-depth]', st).forEach((el) => {
-            const d = +el.dataset.depth;
-            el.style.setProperty('--px', `${mx * d * 7}px`);
-            el.style.setProperty('--py', `${my * d * 6 - sy * d * 14}px`);
-          });
-        });
-      };
-      if (fine) hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; if (!raf) raf = requestAnimationFrame(move); });
-      if (fine) hero.addEventListener('pointerleave', () => { mx = 0; my = 0; if (!raf) raf = requestAnimationFrame(move); });
-      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
-    });
-  }
+  /* Mapa de ajustes v4 (H1, DC3): fotos do banner estáticas, sem flutuação nem profundidade 3D */
 
   /* ---------- Header, progresso de leitura ---------- */
   const hdr = $('[data-hdr]');
@@ -427,7 +406,7 @@
     update();
   });
 
-  /* ---------- Ciclo completo, fixo na tela durante a rolagem ---------- */
+  /* ---------- Ciclo completo: etapas mudam conforme a rolagem ---------- */
   const cyc = $('[data-cycle]');
   if (cyc) {
     const steps = $$('[data-cycle-step]', cyc);
@@ -444,20 +423,65 @@
       steps.forEach((s, k) => s.classList.toggle('on', k === n));
       cur = n;
     };
-    const onC = () => {
-      const r = cyc.getBoundingClientRect();
-      const total = r.height - innerHeight;
-      const k = total > 0 ? clamp(-r.top / total) : 0;
-      barI.style.setProperty('--cp', k);
-      set(Math.min(steps.length - 1, Math.floor(k * steps.length * 0.999)));
+    // Trava a rolagem na seção até passar pelas 5 etapas (descendo) ou voltar à 1ª (subindo).
+    const last = steps.length - 1;
+    const go = (n) => { set(n); barI.style.setProperty('--cp', (n + 1) / steps.length); };
+    go(0);
+    const hdr = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0;
+    // posição de scroll que centraliza a seção na área visível (abaixo do header)
+    const anchorY = () => {
+      const r = cyc.getBoundingClientRect(), h = hdr(), view = innerHeight - h;
+      const off = r.height < view ? (view - r.height) / 2 : 0;
+      return scrollY + r.top - h - off;
     };
-    addEventListener('scroll', onC, { passive: true });
-    onC();
-    steps.forEach((s, k) => s.addEventListener('click', () => {
-      const r = cyc.getBoundingClientRect();
-      const total = r.height - innerHeight;
-      scrollTo({ top: scrollY + r.top + total * ((k + 0.5) / steps.length), behavior: 'smooth' });
-    }));
+    // a seção está "em foco" quando ocupa a área central da tela
+    const engaged = () => {
+      const r = cyc.getBoundingClientRect(), h = hdr(), mid = h + (innerHeight - h) / 2;
+      return r.top < mid && r.bottom > mid && Math.abs(scrollY - anchorY()) < innerHeight * 0.45;
+    };
+    let lockUntil = 0, acc = 0;
+    const STEP_GAP = 650;      // tempo mínimo entre etapas (ms)
+    const THRESH = 40;         // quanto de rolagem conta como "um passo"
+    // tenta consumir a rolagem; retorna true se a seção segurou a página
+    const consume = (dy) => {
+      if (!engaged()) { acc = 0; return false; }
+      const down = dy > 0;
+      if ((down && cur >= last) || (!down && cur <= 0)) { acc = 0; return false; } // libera a página
+      // segura: alinha a seção e avança/volta uma etapa
+      if (Math.abs(scrollY - anchorY()) > 2) scrollTo({ top: anchorY(), behavior: 'smooth' });
+      const now = performance.now();
+      acc += dy;
+      if (now >= lockUntil && Math.abs(acc) >= THRESH) {
+        go(cur + (down ? 1 : -1));
+        lockUntil = now + STEP_GAP; acc = 0;
+      }
+      return true;
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      addEventListener('wheel', (e) => {
+        if (e.ctrlKey) return; // zoom
+        const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        if (consume(dy)) e.preventDefault();
+      }, { passive: false });
+      let ty = null;
+      addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+      addEventListener('touchmove', (e) => {
+        if (ty == null) return;
+        const y = e.touches[0].clientY, dy = ty - y;
+        if (consume(dy)) { e.preventDefault(); ty = y; }
+      }, { passive: false });
+      addEventListener('touchend', () => { ty = null; acc = 0; }, { passive: true });
+      addEventListener('keydown', (e) => {
+        const map = { ArrowDown: 60, PageDown: 60, ' ': 60, ArrowUp: -60, PageUp: -60 };
+        if (!(e.key in map) || /input|textarea|select/i.test(e.target.tagName)) return;
+        if (consume(map[e.key])) e.preventDefault();
+      });
+    }
+    steps.forEach((s, k) => {
+      s.style.cursor = 'pointer';
+      s.addEventListener('click', () => go(k));
+    });
   }
 
   /* ---------- Mais vendido da semana: rotação automática, foto sem fundo em 3D e pontos interativos ---------- */
@@ -476,7 +500,7 @@
     const show = (p) => {
       const isWeek = p === weekP;
       label.textContent = isWeek ? `semana ${wk}` : 'também em destaque';
-      media.innerHTML = `<div class="w3d" data-w3d><div class="w3d-floor" aria-hidden="true"></div><img src="${ROOT + p.img}" alt="${p.name}">${(p.pontos || []).map((h, i) => `<button class="hot" type="button" style="--x:${h.x}%;--y:${h.y}%" data-hot="${i}" aria-label="${h.titulo}"><span>${i + 1}</span></button>`).join('')}<div class="hot-tip" data-tip hidden></div></div>`;
+      media.innerHTML = `<div class="w3d" data-w3d><img src="${ROOT + p.img}" alt="${p.name}">${(p.pontos || []).map((h, i) => `<button class="hot" type="button" style="--x:${h.x}%;--y:${h.y}%" data-hot="${i}" aria-label="${h.titulo}"><span>${i + 1}</span></button>`).join('')}<div class="hot-tip" data-tip hidden></div></div>`;
       $('[data-week-name]', week).textContent = p.name;
       $('[data-week-desc]', week).textContent = p.desc;
       $('[data-week-points]', week).innerHTML = (p.pontos || []).map((h, i) => `<li data-hotli="${i}"><b>${i + 1}</b><div><strong>${h.titulo}</strong><span>${h.texto}</span></div></li>`).join('');
@@ -500,21 +524,12 @@
       const stop = () => clearInterval(auto);
       $$('.hot', box).forEach((b) => { b.addEventListener('click', () => { stop(); focusHot(+b.dataset.hot); }); b.addEventListener('mouseenter', () => { stop(); focusHot(+b.dataset.hot); }); });
       $$('[data-hotli]', week).forEach((li) => li.addEventListener('mouseenter', () => { stop(); focusHot(+li.dataset.hotli); }));
-      if (fine) {
-        box.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(); box.style.setProperty('--tx', `${((e.clientX - r.left) / r.width - 0.5) * 16}deg`); box.style.setProperty('--ty', `${-((e.clientY - r.top) / r.height - 0.5) * 12}deg`); });
-        box.addEventListener('pointerleave', () => { box.style.setProperty('--tx', '0deg'); box.style.setProperty('--ty', '0deg'); });
-      }
     };
     if (weekP) {
       const others = [weekP, ...rodizio.filter((x) => x !== weekP)];
       $('[data-week-thumbs]', week).innerHTML = others.map((p) => `<button type="button" role="tab" data-thumb="${p.id}" aria-label="${p.name}"><img src="${ROOT + p.img}" alt=""></button>`).join('');
       $$('[data-thumb]', week).forEach((b) => b.addEventListener('click', () => show(others.find((x) => x.id === b.dataset.thumb))));
       show(weekP);
-      if (!reduce) addEventListener('scroll', () => {
-        const r = week.getBoundingClientRect();
-        const kk = clamp((innerHeight - r.top) / (innerHeight + r.height));
-        week.style.setProperty('--wr', `${-14 + kk * 28}deg`);
-      }, { passive: true });
     }
   }
 
@@ -536,12 +551,14 @@
     let x0 = null;
     gal.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     gal.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(gi + (dx < 0 ? 1 : -1)); x0 = null; });
-    if (fine) slides.forEach((z) => {
-      z.addEventListener('pointerenter', () => z.classList.add('zoom'));
-      z.addEventListener('pointerleave', () => z.classList.remove('zoom'));
-      z.addEventListener('pointermove', (e) => { const r = z.getBoundingClientRect(); z.style.setProperty('--zx', ((e.clientX - r.left) / r.width) * 100 + '%'); z.style.setProperty('--zy', ((e.clientY - r.top) / r.height) * 100 + '%'); });
-    });
+    // Mapa de ajustes v4 (P2): foto estática, sem zoom ao passar o mouse
   }
+
+  /* ---------- Abas do produto: ao abrir uma, a anterior fecha (P1) ---------- */
+  $$('[data-acc-single]').forEach((acc) => {
+    const items = $$('details', acc);
+    items.forEach((d) => d.addEventListener('toggle', () => { if (d.open) items.forEach((o) => { if (o !== d) o.open = false; }); }));
+  });
 
   /* ---------- Antes e depois do indicador (arrastar na horizontal) ---------- */
   $$('[data-ba]').forEach((ba) => {
@@ -635,6 +652,19 @@
   $('[data-cookie-ok]') && $('[data-cookie-ok]').addEventListener('click', () => setConsent(true));
   $('[data-cookie-deny]') && $('[data-cookie-deny]').addEventListener('click', () => setConsent(false));
   $$('[data-cookie-open]').forEach((b) => b.addEventListener('click', () => { ck.hidden = false; }));
+
+  /* ---------- Conversão: etapas da ilustração em sequência ---------- */
+  $$('[data-proc]').forEach((fig) => {
+    const cells = $$('[data-proc-cell]', fig);
+    if (!cells.length || matchMedia('(prefers-reduced-motion: reduce)').matches) { fig.classList.add('is-static'); return; }
+    let i = 0, timer = null;
+    const paint = () => cells.forEach((c, k) => c.classList.toggle('on', i === cells.length || k === i));
+    const tick = () => { i = (i + 1) % (cells.length + 1); paint(); };
+    paint();
+    const start = () => { if (!timer) timer = setInterval(tick, 1800); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop()))).observe(fig); else start();
+  });
 
   /* ---------- Rodapé ---------- */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });

@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, lines, extras, products, articles, faqs, homeFaq, testimonials, cycle, materials, redirects, hotspots } from './data.mjs';
+import { site, lines, extras, products, articles, faqs, testimonials, redirects, hotspots } from './data.mjs';
 import { config } from './config.mjs';
 import { ico } from './mock.mjs';
 
@@ -33,21 +33,22 @@ const wa = (msg, label, cls = 'btn btn-wa', attrs = '') =>
   `<a class="${cls}" data-wa="${esc(msg)}" href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" ${attrs}>${label}</a>`;
 
 const ctaSpecialist = (msg = 'Olá! Quero falar com um especialista grafMED.', extra = '') =>
-  wa(msg, `<span class="pulse" aria-hidden="true"></span>${waIcon}<span>Fale com um especialista</span>`, `btn btn-primary ${extra}`, 'data-track="whatsapp"');
+  wa(msg, `<span class="pulse" aria-hidden="true"></span>${waIcon}<span>Fale com um especialista</span>`, `btn btn-primary btn-pulse ${extra}`, 'data-track="whatsapp"');
 
 const eyebrow = (t) => `<p class="eyebrow">${t}</p>`;
 
+// Mapa de ajustes v4: fundo branco total (DC1), sem hexágonos nos fundos (DC2) e laranja só na Conversão (G2).
+// ORANGE fica true enquanto a página de Conversão é gerada: só lá entram o padrão de hexágonos e as faixas laranja.
+let ORANGE = false;
 // Padrão de hexágonos oficial da marca (assets/img/hex). solar = traço branco sobre o laranja; white = traço laranja sobre branco
-const hexes = (variant = 'solar', pos = 'right') => `<div class="hexbg hexbg-${variant} hexbg-${pos}" aria-hidden="true"></div>`;
-// Hexágono arredondado em gradiente, com contorno deslocado (elemento gráfico da marca)
-const hexblob = (cls = '') => `<svg class="hexblob ${cls}" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBC21A"/><stop offset="1" stop-color="#EC720B"/></linearGradient></defs><path class="hb-fill" d="M200 20 Q214 20 226 27 L345 96 Q370 110 370 138 L370 262 Q370 290 345 304 L226 373 Q200 388 174 373 L55 304 Q30 290 30 262 L30 138 Q30 110 55 96 L174 27 Q186 20 200 20Z"/><path class="hb-line" d="M230 40 Q244 40 256 47 L375 116 Q400 130 400 158 L400 282 Q400 310 375 324 L256 393 Q230 408 204 393 L85 324 Q60 310 60 282 L60 158 Q60 130 85 116 L204 47 Q216 40 230 40Z"/></svg>`;
+const hexes = (variant = 'solar', pos = 'right') => (ORANGE ? `<div class="hexbg hexbg-${variant} hexbg-${pos}" aria-hidden="true"></div>` : '');
 const deco = hexes;
 
-const accordion = (items, open = -1) => `
-<div class="acc">
+const accordion = (items, open = -1, group = '') => `
+<div class="acc"${group ? ' data-acc-single' : ''}>
   ${items
     .map(
-      ([q, a], i) => `<details class="acc-item"${i === open ? ' open' : ''}>
+      ([q, a], i) => `<details class="acc-item"${group ? ` name="${group}"` : ''}${i === open ? ' open' : ''}>
     <summary><span>${esc(q)}</span><i aria-hidden="true"></i></summary>
     <div class="acc-body">${a.startsWith('<') ? a : P(a)}</div>
   </details>`
@@ -78,11 +79,19 @@ const productCard = (p, r, i = 0) => `
   </div>
 </article>`;
 
+const relatedCard = (p, r, i = 0) => `
+<article class="lab lab-rel reveal" style="--d:${(i % 3) * 80}ms">
+  <div class="lab-media">
+    <a href="${r(productUrl(p))}" class="lab-img" aria-label="${esc(p.name)}">${p.img ? `<img src="${r(p.img)}" alt="${esc(p.name)}" loading="lazy" width="600" height="600">` : `<span class="lab-ph">${ico('box', 40)}</span>`}</a>
+  </div>
+  <div class="lab-body"><h3><a href="${r(productUrl(p))}">${esc(p.name)}</a></h3></div>
+</article>`;
+
 const lineCard = (l, r, i) => `
 <article class="lab lab-line reveal" style="--d:${(i % 3) * 80}ms">
   <div class="lab-media">
     <span class="lab-chip">${l.chip}</span>
-    <a href="${r(`produtos/${l.slug}.html`)}" class="lab-img" tabindex="-1" aria-hidden="true"><img src="${r(l.img)}" alt="" loading="lazy" width="600" height="450"></a>
+    <a href="${r(`produtos/${l.slug}.html`)}" class="lab-img" tabindex="-1" aria-hidden="true"><img src="${r(l.cardImg || l.img)}" alt="" loading="lazy" width="600" height="450"></a>
     <a class="lab-add" href="${r(`produtos/${l.slug}.html`)}" tabindex="-1">Ver produtos</a>
   </div>
   <div class="lab-perf" aria-hidden="true"></div>
@@ -102,7 +111,7 @@ const originalCallout = (r, txt = 'Produtos grafMED e grafDENTAL saem da fábric
 </aside>`;
 
 const clientsBlock = (r, title = true) => `
-<section class="section clients">${hexes('white', 'left')}
+<section class="section clients">
   <div class="wrap">
     ${title ? `<div class="sec-head center">${eyebrow('Quem confia')}<h2 class="h2">A confiança de quem é <strong>referência no mercado.</strong></h2></div>` : ''}
   </div>
@@ -116,22 +125,12 @@ const clientsBlock = (r, title = true) => `
   </div>
 </section>`;
 
-const faqBlock = (items, r, title = 'Perguntas <strong>frequentes</strong>') => `
-<section class="section faq-sec">${hexes('white', 'right')}
-  <div class="wrap faq-wrap">
-    <div class="faq-side reveal">${eyebrow('FAQ')}<h2 class="h2">${title}</h2><p class="muted">Não achou a sua dúvida? Um especialista responde pelo WhatsApp.</p>
-      ${wa('Olá! Tenho uma dúvida sobre os produtos grafMED.', `${waIcon} Perguntar no WhatsApp`, 'btn btn-outline')}
-      <a class="link" href="${r('faq.html')}">Ver todas as perguntas ${arrow}</a></div>
-    ${accordion(items)}
-  </div>
-</section>`;
-
 const ctaBand = (title, text, msg) => `
-<section class="cta-band">
+<section class="cta-band${ORANGE ? ' is-orange' : ''}">
   ${deco()}
   <div class="wrap cta-in reveal">
     <div><h2 class="h2">${title}</h2><p>${text}</p></div>
-    <div class="cta-actions">${ctaSpecialist(msg, 'btn-white')}<button class="btn btn-ghost-white" type="button" data-open-form>Prefiro deixar meus dados</button></div>
+    <div class="cta-actions">${ctaSpecialist(msg, ORANGE ? 'btn-white btn-lg btn-cta' : 'btn-lg')}<button class="btn ${ORANGE ? 'btn-ghost-white' : 'btn-outline'}" type="button" data-open-form>Prefiro deixar meus dados</button></div>
   </div>
 </section>`;
 
@@ -142,13 +141,14 @@ const breadcrumb = (items, r) => `
 
 // Palco do banner: composição de fotos sem fundo em camadas 3D, vídeo ou cena 3D
 const stage = (r, b, eager = false) => {
-  if (b.cena3d === 'conversao') return `<div class="hero-media hero-3d" data-conv3d><div class="conv-stage" data-conv-stage></div>
-    <div class="conv-ui"><span class="conv-tag">Material: <b data-conv-mat>Velcro</b></span><span class="conv-tag">Peças convertidas: <b data-conv-count>0</b></span></div>
-    <div class="conv-picks" role="group" aria-label="Escolha o material">${[['velcro', 'Velcro'], ['micropore', 'Micropore'], ['feltro', 'Feltro'], ['espuma', 'Espuma'], ['silicone', 'Silicone']].map(([k, n], i) => `<button type="button" data-conv-pick="${k}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div></div>`;
+  if (b.cena3d === 'conversao') return `<div class="hero-media proc-wrap"><figure class="proc" data-proc><div class="proc-in">
+      <img src="${r('assets/img/processo-conversao.webp')}" alt="Processo de conversão grafMED em 4 etapas: 1. Recebimento, conferência da matéria-prima; 2. Processamento, corte, laminação e acabamento precisos; 3. Embalagem, kits acabados embalados com cuidado; 4. Expedição, produtos prontos para chegar até você." width="1800" height="1037">
+      <span class="proc-cell" style="--l:0%;--w:25.5%" data-proc-cell></span><span class="proc-cell" style="--l:25.5%;--w:24.8%" data-proc-cell></span><span class="proc-cell" style="--l:50.3%;--w:24%" data-proc-cell></span><span class="proc-cell" style="--l:74.3%;--w:25.7%" data-proc-cell></span>
+    </div></figure></div>`;
   if (b.video) return `<div class="hero-media hero-video"><video src="${r(b.video)}" poster="${r(b.poster || '')}" autoplay muted loop playsinline preload="metadata"></video></div>`;
   const layers = (b.camadas || []).map((c, i) => `<img class="layer" src="${r(c.img)}" alt="" style="--x:${c.x}%;--y:${c.y}%;--w:${c.w}%;--z:${c.z || 3};--rot:${c.rot || 0}deg;--i:${i}" data-depth="${c.z || 3}" ${eager ? (i === b.camadas.length - 1 ? 'fetchpriority="high"' : '') : 'loading="lazy"'}>`).join('');
   const pins = (b.selos || []).map((p, i) => `<span class="pin" style="--x:${p.x}%;--y:${p.y}%;--i:${i}" data-depth="6"><i aria-hidden="true"></i>${p.texto}</span>`).join('');
-  return `<div class="hero-media hero-stage" data-stage><div class="stage-floor" aria-hidden="true"></div>${layers}${pins}</div>`;
+  return `<div class="hero-media hero-stage" data-stage>${layers}${pins}</div>`;
 };
 
 // Banner de página (troca interna pelo arquivo data/banners.js)
@@ -186,7 +186,6 @@ function homeHero(r) {
           <div class="hero-copy">
             <p class="selo">${s.selo || ''}</p>
             <${H} class="display">${s.titulo}</${H}>
-            <p class="lead">${s.texto}</p>
             <div class="hero-cta">${ctaSpecialist('Olá! Vim pela página inicial e quero falar com um especialista grafMED.', 'btn-lg')}<a class="btn btn-outline btn-lg" href="${r(s.link)}">${s.botao} ${arrow}</a></div>
           </div>
           ${stage(r, s, i === 0)}
@@ -203,18 +202,18 @@ function homeHero(r) {
 }
 
 // Etiqueta 3D com indicador químico Tipo 1: puxe a linha e a faixa muda de rosa para marrom
-const indicatorSim = (r, compact = false) => `
-<section class="section ind-sec${compact ? ' compact' : ''}" data-ind3d>
+const indicatorSim = (r, compact = false, azul = false) => `
+<section class="section ind-sec${compact ? ' compact' : ''}${azul ? ' ind-azul' : ''}" data-ind3d${azul ? ' data-ind-color="azul"' : ''}>
   <div class="wrap ind-in">
     <div class="ind-copy reveal">
       <p class="box-tag">Indicador químico Tipo 1</p>
       <h2 class="h2">Entenda como funciona <strong>a mudança de cor na esterilização.</strong></h2>
-      <p class="muted">A faixa indicadora da etiqueta grafMED sai da fábrica rosa e fica marrom depois do ciclo a vapor. Arraste a linha da esquerda para a direita, do antes ao depois do processo. Gire e aproxime para ver o indicador de perto.</p>
+      <p class="muted">A faixa indicadora da etiqueta grafMED sai da fábrica ${azul ? 'azul' : 'rosa'} e fica marrom depois do ciclo a vapor. Arraste o controle da barra da autoclave para a direita e veja a faixa mudar de cor. Gire e aproxime para ver o indicador de perto.</p>
       <div class="ind-panel">
         <div class="ind-row"><span>Autoclave a vapor</span><b data-ind-temp>25 °C</b></div>
-        <div class="ind-bar"><i data-ind-bar></i></div>
-        <div class="ind-legend"><span><i class="sw sw-pink"></i>Rosa: antes do processo</span><span><i class="sw sw-brown"></i>Marrom: processo concluído</span></div>
-        <p class="ind-status" data-ind-status aria-live="polite">Arraste a linha para a direita para iniciar o ciclo a vapor.</p>
+        <div class="ind-bar ind-drag" data-track><i data-ind-bar></i><button class="pull" type="button" data-pull role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Arraste para a direita para simular a esterilização"><span class="pull-grip" aria-hidden="true"></span>Arraste</button></div>
+        <div class="ind-legend"><span><i class="sw ${azul ? 'sw-blue' : 'sw-pink'}"></i>${azul ? 'Azul' : 'Rosa'}: antes do processo</span><span><i class="sw sw-brown"></i>Marrom: processo concluído</span></div>
+        <p class="ind-status" data-ind-status aria-live="polite">Arraste o controle para a direita para iniciar o ciclo a vapor.</p>
         <div class="ind-actions"><button class="btn btn-primary btn-sm" type="button" data-ind-play>Simular ciclo completo</button><button class="btn btn-outline btn-sm" type="button" data-ind-reset>Reiniciar</button></div>
       </div>
     </div>
@@ -225,38 +224,11 @@ const indicatorSim = (r, compact = false) => `
           <button type="button" data-zoom-out aria-label="Afastar">−</button>
           <button type="button" class="wide" data-focus>Ver o indicador de perto</button>
         </div>
-        <div class="sweep-line" data-sweep-line aria-hidden="true"><span class="sl-a">Antes</span><span class="sl-b">Depois</span></div>
-        <div class="sweep" data-sweep>
-          <span class="sw-lbl">Antes do processo</span>
-          <div class="sw-track" data-track><div class="sw-fill"></div><button class="pull" type="button" data-pull role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Arraste para a direita para simular a esterilização"><span class="pull-grip" aria-hidden="true"></span>Arraste</button></div>
-          <span class="sw-lbl">Depois do processo</span>
-        </div>
         <p class="ind-hint">Arraste para girar · role ou use + e − para aproximar</p>
       </div>
     </div>
   </div>
 </section>`;
-
-// Cenas das etapas do ciclo: fotos sem fundo em 3D, vídeo real da autoclave e prontuário ilustrado
-const cycleScenes = (r) => {
-  const scenes = [
-    `<div class="cs-layers"><img class="cl" style="--x:40%;--y:46%;--w:78%;--rot:-8deg" src="${r('assets/img/recorte/x-fita-identificadora-para-instrumental-cirurgico.webp')}" alt="Instrumental cirúrgico"><img class="cl" style="--x:70%;--y:72%;--w:46%;--rot:10deg" src="${r('assets/img/recorte/x-protetor-de-policarbonato-para-instrumental-cirurgico.webp')}" alt="Protetor de ponta para instrumental"></div><span class="cs-badge">Instrumental limpo, inspecionado e protegido</span>`,
-    `<div class="cs-layers"><img class="cl" style="--x:38%;--y:52%;--w:50%;--rot:-6deg" src="${r('assets/img/recorte/x-grafdental-pacote.webp')}" alt="Pacote identificado com etiqueta"><img class="cl" style="--x:72%;--y:44%;--w:56%;--rot:8deg" src="${r('assets/img/recorte/x-etiqueta-duplo-uso-para-esterilizacao-a-vapor.webp')}" alt="Rolo de etiquetas duplo uso"></div><span class="cs-badge">Lote, data, validade e responsável na etiqueta</span>`,
-    `<video src="${r('assets/video/autoclave.mp4')}" poster="${r('assets/video/autoclave.jpg')}" muted loop playsinline preload="none" data-cycle-video></video><span class="cs-badge">Indicador Tipo 1 reage no ciclo a vapor</span>`,
-    `<div class="cs-layers"><img class="cl" style="--x:46%;--y:46%;--w:80%;--rot:-4deg" src="${r('assets/img/recorte/x-app-container-tag.webp')}" alt="Contêiner com tag de lacre"><img class="cl" style="--x:72%;--y:76%;--w:50%;--rot:8deg" src="${r('assets/img/recorte/x-tag-duplo-uso-com-lacre-para-containers.webp')}" alt="Tag duplo uso com lacre"></div><span class="cs-badge">Contêineres lacrados e identificados</span>`,
-    `<div class="pront" aria-label="Prontuário do paciente com a parte destacável da etiqueta">
-      <div class="pront-doc">
-        <div class="pront-head"><b>PRONTUÁRIO DO PACIENTE</b><span>Registro de materiais utilizados</span></div>
-        <dl><div><dt>Paciente</dt><dd>M. A. S.</dd></div><div><dt>Procedimento</dt><dd>Cirurgia geral</dd></div><div><dt>Sala</dt><dd>04</dd></div><div><dt>Data</dt><dd>22/11</dd></div></dl>
-        <p class="pront-lbl">Material esterilizado (etiqueta de rastreabilidade)</p>
-        <div class="pront-slot"><canvas data-label-art="brown" data-scale="0.42" class="pront-label"></canvas></div>
-        <div class="pront-lines"><i></i><i></i><i></i></div>
-        <div class="pront-sign"><span>Enfermagem CME</span><span>Circulante</span></div>
-      </div>
-    </div><span class="cs-badge">A parte destacável fica no registro do paciente</span>`,
-  ];
-  return scenes.map((h, i) => `<figure class="cycle-img${i === 0 ? ' on' : ''}" data-cycle-img>${h}<figcaption>${cycle[i][0]} · ${cycle[i][1]}</figcaption></figure>`).join('');
-};
 
 // Antes e depois do indicador químico na página do produto (arrastar na horizontal)
 const INDICATOR = {
@@ -278,6 +250,7 @@ const beforeAfter = (r, d) => `
 
 // ---------- layout ----------
 function layout({ path, title, desc, body, schema = [], active = '', head = '', three = false }) {
+  ORANGE = path === 'produtos/conversao-materia-prima.html';
   const depth = path.split('/').length - 1;
   const pre = '../'.repeat(depth);
   const r = (u) => pre + u;
@@ -308,7 +281,7 @@ function layout({ path, title, desc, body, schema = [], active = '', head = '', 
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${site.url}/assets/img/marca/logo.png">
 <meta property="og:locale" content="pt_BR">
-<meta name="theme-color" content="#F29727">
+<meta name="theme-color" content="#FF9100">
 <link rel="icon" href="${r('assets/img/favicon.png')}" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -360,12 +333,12 @@ ${body(r)}
 </main>
 
 <footer class="ftr">
-  <div class="ftr-cta">
+  <div class="ftr-cta${ORANGE ? ' is-orange' : ''}">
     ${deco()}
     <div class="wrap ftr-cta-in">
-      <img src="${r('assets/img/marca/logo-branco.webp')}" alt="grafMED" width="170" height="56" loading="lazy">
       <p>Antes de comprar etiquetas, <strong>converse com quem entende do assunto.</strong></p>
-      ${ctaSpecialist('Olá! Vim pelo site da grafMED.', 'btn-white')}
+      ${ctaSpecialist('Olá! Vim pelo site da grafMED.', ORANGE ? 'btn-white' : '')}
+      <img src="${r(ORANGE ? 'assets/img/marca/logo-branco.webp' : 'assets/img/marca/logo.webp')}" alt="grafMED" width="170" height="56" loading="lazy">
     </div>
   </div>
   <div class="wrap">
@@ -445,9 +418,8 @@ ${three ? `<script src="${r('assets/vendor/three.min.js')}"></script>\n<script s
 }
 
 // ---------- páginas ----------
-const BEST = ['etiqueta-duplo-uso-para-esterilizacao-a-vapor', 'fita-identificadora-para-instrumental-cirurgico', 'etiqueta-grafdental-duplo-uso-esterilizacao-a-vapor', 'tag-duplo-uso-com-lacre-para-containers', 'etiquetas-adesivas-para-seringas', 'pulseiras-de-identificacao-hospitalar'];
-
-// HOME
+// HOME (mapa de ajustes v4): saem Mais pedidos (H3), O ciclo completo (H5) e Perguntas frequentes (H9, fica só o link no rodapé).
+// O destaque da semana sobe para logo abaixo do banner (H6). Linhas de produto com 6 quadros (H2).
 const weekProducts = products.filter((p) => p.featured && p.img);
 layout({
   path: 'index.html',
@@ -455,51 +427,10 @@ layout({
   desc: site.description,
   active: 'home',
   three: true,
-  schema: [faqSchema(homeFaq)],
   body: (r) => `
 ${homeHero(r)}
 
-<section class="section lines-sec">
-  ${hexes('white', 'left')}
-  <div class="wrap">
-    <div class="sec-head split-head">
-      <div>${eyebrow('Linhas de produto')}<h2 class="h2">Encontre a <strong>linha certa</strong> para o seu processo.</h2></div>
-      <a class="link" href="${r('produtos/index.html')}">Ver todas as linhas ${arrow}</a>
-    </div>
-    <div class="lgrid">${[...lines, ...extras].map((l, i) => lineCard(l, r, i)).join('')}</div>
-  </div>
-</section>
-
-<section class="section best-sec">
-  ${hexes('white', 'right')}
-  <div class="wrap">
-    <div class="sec-head split-head"><div>${eyebrow('Mais vendidos')}<h2 class="h2">Os produtos <strong>mais pedidos</strong> pelos nossos clientes.</h2></div><a class="link" href="${r('produtos/index.html')}">Ver todos os produtos ${arrow}</a></div>
-    <div class="pgrid best-grid">${BEST.map((id, i) => productCard(products.find((x) => x.id === id), r, i)).join('')}</div>
-  </div>
-</section>
-
-${indicatorSim(r)}
-
-<section class="cycle" data-cycle>
-  <div class="cycle-sticky">
-    <div class="wrap cycle-in">
-      <div class="cycle-copy">
-        ${eyebrow('Rastreabilidade de ponta a ponta')}
-        <h2 class="h2">O ciclo completo, <strong>do preparo ao prontuário.</strong></h2>
-        <ol class="cycle-steps">
-          ${cycle.map(([n, t, d], i) => `<li data-cycle-step${i === 0 ? ' class="on"' : ''}><span>${n}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
-        </ol>
-        <div class="cycle-bar"><i data-cycle-bar></i></div>
-      </div>
-      <div class="cycle-media">
-        ${cycleScenes(r)}
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="week-sec" data-week>
-  ${hexes('solar', 'left')}${hexblob('hb-week')}
   <div class="wrap week">
     <div class="week-media" data-week-media></div>
     <div class="week-body">
@@ -513,21 +444,31 @@ ${indicatorSim(r)}
   </div>
 </section>
 
+<section class="section lines-sec">
+  <div class="wrap">
+    <div class="sec-head split-head">
+      <div>${eyebrow('Linhas de produto')}<h2 class="h2">Encontre a <strong>linha certa</strong> para o seu processo.</h2></div>
+      <a class="link" href="${r('produtos/index.html')}">Ver todas as linhas ${arrow}</a>
+    </div>
+    <div class="lgrid">${[...lines, ...extras].map((l, i) => lineCard(l, r, i)).join('')}</div>
+  </div>
+</section>
+
+${indicatorSim(r)}
+
 <section class="numbers">
-  ${hexes('solar', 'center')}
   <div class="wrap">
     <h2 class="h2 numbers-title reveal">Números que mostram <strong>a força da grafMED.</strong></h2>
     <div class="stats">
       <div class="stat reveal"><b data-count="20" data-prefix="+">+20</b><span>anos de mercado</span></div>
       <div class="stat reveal" style="--d:80ms"><b data-count="100" data-suffix="%">100%</b><span>tecnologia nacional</span></div>
       <div class="stat reveal" style="--d:160ms"><b data-count="1000" data-prefix="+">+1.000</b><span>formatos de etiquetas</span></div>
-      <div class="stat reveal" style="--d:240ms"><b data-count="19">19</b><span>cores de fitas identificadoras</span></div>
+      <div class="stat reveal" style="--d:240ms"><b>Brasil</b><span>atendimento em todo o território</span></div>
     </div>
   </div>
 </section>
 
 ${clientsBlock(r)}
-${faqBlock(homeFaq, r)}
 `,
 });
 
@@ -541,14 +482,12 @@ layout({
 ${pageHero(r, 'cme-hospitalar', { crumbs: [['Produtos']], selo: 'Produtos', title: 'Soluções por aplicação, <strong>não por catálogo.</strong>', text: 'Escolha a linha do seu processo. Se não encontrar o que precisa, a grafMED desenvolve.' })}
 <section class="section"><div class="wrap"><div class="lgrid">${[...lines, ...extras].map((l, i) => lineCard(l, r, i)).join('')}</div></div></section>
 ${clientsBlock(r)}
-${faqBlock(faqs.geral, r)}
 `,
 });
 
 // LINHAS
 for (const l of lines) {
   const items = products.filter((p) => p.line === l.slug);
-  const lf = faqs[l.slug];
   const tags = [...new Set(items.flatMap((p) => p.tags))];
   layout({
     path: `produtos/${l.slug}.html`,
@@ -556,7 +495,6 @@ for (const l of lines) {
     desc: `${l.short} ${strip(l.text)}`.slice(0, 158),
     active: `produtos-${l.slug}`,
     three: l.slug === 'cme-hospitalar' || l.slug === 'grafdental',
-    schema: lf ? [faqSchema(lf)] : [],
     body: (r) => `
 ${pageHero(r, l.slug, { crumbs: [['Produtos', 'produtos/index.html'], [l.name]], selo: `${l.chip} · ${l.audience}`, title: l.title, text: l.text, actions: `${ctaSpecialist(`Olá! Quero falar com um especialista sobre a linha ${l.name}.`, 'btn-lg')}<a class="btn btn-outline btn-lg" href="#produtos">Ver produtos ${arrow}</a>` })}
 ${l.original ? `<div class="wrap">${originalCallout(r)}</div>` : ''}
@@ -568,10 +506,9 @@ ${l.original ? `<div class="wrap">${originalCallout(r)}</div>` : ''}
   <div class="pgrid">${items.map((p, i) => productCard(p, r, i)).join('')}</div>
   <div class="custom-note reveal">${ico('chat', 30)}<div><strong>Precisa de outra medida ou formato?</strong><p>Mostramos aqui os produtos de linha. Para medida personalizada, fale com o especialista.</p></div>${wa(`Olá! Preciso de uma medida personalizada na linha ${l.name}.`, `Falar com o especialista ${arrow}`, 'btn btn-outline', 'data-track="whatsapp"')}</div>
 </div></section>
-${l.slug === 'cme-hospitalar' || l.slug === 'grafdental' ? indicatorSim(r, true) : ''}
+${l.slug === 'cme-hospitalar' || l.slug === 'grafdental' ? indicatorSim(r, true, l.slug === 'grafdental') : ''}
 ${l.norms.length ? `<section class="section section-tight"><div class="wrap"><div class="norms reveal">${ico('shield', 34)}<div><h2 class="h4">Conformidade</h2><p>Produtos desenvolvidos para apoiar a rastreabilidade e a conformidade do seu processo.</p></div><ul>${l.norms.map((n) => `<li>${n}</li>`).join('')}</ul><a class="link" href="${r('qualidade.html')}">Qualidade e certificações ${arrow}</a></div></div></section>` : ''}
 ${clientsBlock(r)}
-${lf ? faqBlock(lf, r, `Dúvidas sobre <strong>${l.name}</strong>`) : ''}
 `,
   });
 }
@@ -593,7 +530,14 @@ for (const p of products) {
     return [t, b];
   });
   const reg = p.tabs.find((t) => t[0] === 'Registro M.S.');
-  const related = products.filter((x) => x.line === p.line && x.id !== p.id).slice(0, 3);
+  const sameLine = products.filter((x) => x.line === p.line);
+  const pos = sameLine.indexOf(p);
+  const related = sameLine
+    .filter((x) => x !== p)
+    .map((x) => ({ x, shared: x.tags.filter((t) => p.tags.includes(t)).length, dist: Math.abs(sameLine.indexOf(x) - pos) }))
+    .sort((a, b) => b.shared - a.shared || a.dist - b.dist)
+    .slice(0, 3)
+    .map((o) => o.x);
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -618,7 +562,7 @@ for (const p of products) {
     <div class="gallery reveal">
       <div class="gallery-stage" data-gallery>
         <span class="lab-chip">${l.chip}</span>
-        ${(p.imgs && p.imgs.length ? p.imgs : p.img ? [p.img] : []).map((src, i) => `<figure class="g-slide${i === 0 ? ' on' : ''}${src.includes('-foto.') ? ' is-photo' : ''}" data-zoom><img src="${r(src)}" alt="${esc(p.name)}${i ? ` (imagem ${i + 1})` : ''}" ${i ? 'loading="lazy"' : ''} width="1000" height="1000"></figure>`).join('') || `<span class="lab-ph">${ico('box', 56)}<small>Foto real do catálogo em produção</small></span>`}
+        ${(p.imgs && p.imgs.length ? p.imgs : p.img ? [p.img] : []).map((src, i) => `<figure class="g-slide${i === 0 ? ' on' : ''}${src.includes('-foto.') ? ' is-photo' : ''}"><img src="${r(src)}" alt="${esc(p.name)}${i ? ` (imagem ${i + 1})` : ''}" ${i ? 'loading="lazy"' : ''} width="1000" height="1000"></figure>`).join('') || `<span class="lab-ph">${ico('box', 56)}<small>Foto real do catálogo em produção</small></span>`}
         ${(p.imgs || []).length > 1 ? `<button class="g-nav g-prev" type="button" data-gprev aria-label="Imagem anterior">${arrow}</button><button class="g-nav g-next" type="button" data-gnext aria-label="Próxima imagem">${arrow}</button>` : ''}
       </div>
       ${(p.imgs || []).length > 1 ? `<div class="g-thumbs" role="tablist" aria-label="Imagens do produto">${p.imgs.map((src, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-gthumb="${i}" class="${src.includes('-foto.') ? 'is-photo' : ''}"><img src="${r(src)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
@@ -635,15 +579,14 @@ for (const p of products) {
       </div>
       ${ctaSpecialist(`Olá! Tenho interesse no produto: ${p.name}.`, 'btn-block btn-lg')}
       <p class="custom-inline">${ico('chat', 20)} Precisa de outra medida? ${wa(`Olá! Preciso de uma medida personalizada de ${p.name}.`, 'Fale com o especialista', 'link', 'data-track="whatsapp"')}</p>
-      ${accordion(tabs.filter(([t]) => t !== 'Registro M.S.'))}
+      ${accordion(tabs.filter(([t]) => t !== 'Registro M.S.'), -1, 'abas')}
       ${reg ? `<p class="reg">${esc(reg[1])}</p>` : ''}
       ${l.original ? originalCallout(r, 'Confira o selo Original grafMED e compre de parceiros credenciados. Exigir o original protege o paciente.') : ''}
     </div>
   </div>
 </div></section>
 ${INDICATOR[p.id] ? beforeAfter(r, INDICATOR[p.id]) : ''}
-${related.length ? `<section class="section section-tight"><div class="wrap"><div class="sec-head">${eyebrow('Da mesma linha')}<h2 class="h2">Veja <strong>também</strong></h2></div><div class="pgrid">${related.map((x, i) => productCard(x, r, i)).join('')}</div></div></section>` : ''}
-${faqs[p.line] ? faqBlock(faqs[p.line].slice(0, 3), r) : ''}
+${related.length ? `<section class="section section-tight"><div class="wrap"><div class="sec-head">${eyebrow('Da mesma linha')}<h2 class="h2">Veja <strong>também</strong></h2></div><div class="pgrid rel-grid">${related.map((x, i) => relatedCard(x, r, i)).join('')}</div></div></section>` : ''}
 `,
   });
 }
@@ -655,7 +598,6 @@ layout({
   desc: 'Você envia a bobina, a grafMED corta, monta, embala e entrega pronto para uso ou revenda. Conversão de velcro, feltro, micropore, espumas e mais.',
   active: 'produtos-conversao',
   three: true,
-  schema: [faqSchema(faqs.conversao)],
   body: (r) => `
 ${pageHero(r, 'conversao-materia-prima', { crumbs: [['Produtos', 'produtos/index.html'], ['Conversão de Matéria-Prima']], selo: 'Conversão · Serviços e OEM', title: 'Precisamos apenas do seu material <strong>para a conversão.</strong>', text: 'Você envia a bobina. A grafMED corta, monta, embala e entrega pronto para uso ou revenda, sem você precisar de máquinas ou equipe de acabamento.', actions: ctaSpecialist('Olá! Quero um orçamento de conversão de matéria-prima.', 'btn-lg') })}
 
@@ -669,32 +611,14 @@ ${pageHero(r, 'conversao-materia-prima', { crumbs: [['Produtos', 'produtos/index
 </div></section>
 
 <section class="section section-soft"><div class="wrap">
-  <div class="sec-head">${eyebrow('Por que terceirizar')}<h2 class="h2">Menos etapas <strong>na sua planta.</strong></h2></div>
-  <div class="benefits">
+  <div class="sec-head">${eyebrow('Por que terceirizar')}<h2 class="h2">Otimizando cada etapa <strong>do seu processo.</strong></h2></div>
+  <div class="benefits benefits-center">
     ${[['clock', 'Tempo', 'Elimina etapas do seu processo produtivo interno.'], ['space', 'Espaço', 'Sem máquinas de corte e acabamento na sua planta.'], ['coin', 'Custo', 'Sem mão-de-obra especializada de acabamento.'], ['check', 'Qualidade', 'Corte preciso e embalagem padronizada.']]
-      .map(([i, t, d], n) => `<div class="benefit reveal" style="--d:${n * 80}ms">${ico(i, 30)}<h3>${t}</h3><p>${d}</p></div>`).join('')}
+      .map(([i, t, d], n) => `<div class="benefit reveal" style="--d:${n * 80}ms">${ico(i, 52)}<h3>${t}</h3><p>${d}</p></div>`).join('')}
   </div>
-</div></section>
-
-<section class="section"><div class="wrap">
-  <div class="sec-head">${eyebrow('Quem usa')}<h2 class="h2">Cases <strong>por segmento</strong></h2></div>
-  <div class="cases">
-    ${[['Automotivo', 'Peças em velcro', 'Bobinas de velcro convertidas em moedas e pastilhas para montagem de câmbio e peças de silicone.'], ['Moveleiro', 'Fita de bordo', 'Lâminas de madeira em rolo convertidas em peças cortadas prontas para aplicação no MDF.'], ['Farmacêutico', 'Kits de micropore', 'Bobinas de micropore e feltro montadas em kits individuais prontos para o processo do cliente.']]
-      .map(([tag, t, d], n) => `<article class="case reveal" style="--d:${n * 80}ms"><span class="lab-chip static">${tag}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}
-  </div>
-  <div class="materials">
-    <h2 class="h4">Materiais que a grafMED converte</h2>
-    <div class="chips">${materials.map((m) => wa(`Olá! Quero converter: ${m}.`, m, 'chip-link')).join('')}${wa('Olá! Quero saber se vocês convertem o meu material.', '+ consulte o seu material', 'chip-link dashed')}</div>
-  </div>
-</div></section>
-
-<section class="section section-tight"><div class="wrap">
-  <div class="sec-head">${eyebrow('Produtos industriais')}<h2 class="h2">Soluções <strong>OEM</strong></h2></div>
-  <div class="pgrid">${products.filter((p) => p.line === 'conversao-materia-prima').map((p, i) => productCard(p, r, i)).join('')}</div>
 </div></section>
 
 ${ctaBand('Mande seu material. <strong>A gente converte.</strong>', 'Descreva o que precisa e receba o orçamento pelo WhatsApp.', 'Olá! Quero um orçamento de conversão de matéria-prima.')}
-${faqBlock(faqs.conversao, r)}
 `,
 });
 
@@ -710,7 +634,7 @@ ${pageHero(r, 'projetos', { crumbs: [['Produtos', 'produtos/index.html'], ['Proj
 <section class="section cfg-sec"><div class="wrap">
   <div class="sec-head">${eyebrow('Monte uma prévia em 3D')}<h2 class="h2">Desenhe a sua etiqueta <strong>e envie para o especialista.</strong></h2><p class="muted">Escolha forma, medida, material e indicador. A prévia gira em 3D e as informações vão prontas na mensagem.</p></div>
   <div class="cfg" data-cfg3d>
-    <div class="cfg-view"><div class="cfg-stage" data-cfg-stage></div><span class="cfg-size" data-cfg-size>60 × 40 mm</span><p class="ind-hint">Arraste para girar</p></div>
+    <div class="cfg-view"><div class="cfg-stage" data-cfg-stage></div><span class="cfg-size" data-cfg-size>60 × 40 mm</span><p class="ind-hint">Arraste para inclinar</p></div>
     <div class="cfg-controls">
       <fieldset class="seg-group"><legend>Forma</legend>
         <label><input type="radio" name="forma" value="retangular" checked><span>Retangular</span></label>
@@ -832,7 +756,7 @@ ${pageHero(r, 'contato', { crumbs: [['Contato']], selo: 'Contato', title: 'Fale 
   <div class="contact-side">
     <div class="ch reveal">${ico('phone', 26)}<div><strong>Telefone</strong><a href="tel:${config.phoneHref}">${config.phone}</a></div></div>
     <div class="ch reveal">${ico('mail', 26)}<div><strong>E-mail</strong><a href="mailto:${config.email}">${config.email}</a></div></div>
-    <div class="ch reveal">${ico('pin', 26)}<div><strong>Fábrica</strong><span>${config.address}</span><small class="muted">Novo endereço no Jaraguá em breve.</small></div></div>
+    <div class="ch reveal">${ico('pin', 26)}<div><strong>Fábrica</strong><span>${config.address}</span><small class="muted">Novo endereço na Vila Jaguara em breve.</small></div></div>
     <div class="ch ch-highlight reveal">${ico('people', 26)}<div><strong>Trabalhe conosco</strong><span>Quer participar do nosso time?</span><a class="link" href="${r('trabalhe-conosco.html')}">Envie seu currículo ${arrow}</a></div></div>
   </div>
 </div></section>
@@ -891,11 +815,11 @@ layout({
   active: 'obrigado',
   head: '<meta name="robots" content="noindex"><script>window.GM_CONVERSION_PAGE = true;</script>',
   body: (r) => `
-<section class="hero hero-page hero--orange thanks">${deco()}<div class="wrap narrow center">
+<section class="hero hero-page hero--light thanks"><div class="wrap narrow center">
   <div class="thanks-ico">${ico('check', 64)}</div>
   <h1 class="display">Obrigado! <strong>Recebemos sua solicitação.</strong></h1>
   <p class="lead">Um especialista grafMED vai falar com você em breve. Se quiser adiantar, chame no WhatsApp.</p>
-  <div class="hero-cta center">${ctaSpecialist('Olá! Acabei de enviar uma solicitação pelo site.', 'btn-white')}<a class="btn btn-ghost-white" href="${r('index.html')}">Voltar para a Home</a></div>
+  <div class="hero-cta center">${ctaSpecialist('Olá! Acabei de enviar uma solicitação pelo site.')}<a class="btn btn-outline" href="${r('index.html')}">Voltar para a Home</a></div>
   <div class="thanks-summary" data-thanks-summary></div>
 </div></section>
 `,
@@ -918,7 +842,6 @@ ${pageHero(r, 'quem-somos', { crumbs: [['Quem somos']], selo: 'Quem somos', titl
     <p>Construímos soluções sólidas e versáteis, uma equipe experiente e homologada e um atendimento reconhecidamente caprichado. Seguimos em expansão para logística, indústria alimentícia, farmacêutica, veterinária, engenharia e construção.</p>
   </div>
   <div class="about-visual reveal">
-    ${hexblob('hb-about')}
     <img src="${r('assets/img/recorte/x-composicao.webp')}" alt="Produtos grafMED: etiquetas, filtros, contêineres e etiquetas para seringas" loading="lazy">
   </div>
 </div></section>
@@ -970,7 +893,7 @@ ${pageHero(r, 'canal-parceiro', { crumbs: [['Canal Parceiro']], selo: 'Programa 
       .map(([i, t, d], n) => `<div class="benefit reveal" style="--d:${n * 80}ms">${ico(i, 30)}<h3>${t}</h3><p>${d}</p></div>`).join('')}
   </div>
 </div></section>
-<section class="section section-orange">${deco()}<div class="wrap">
+<section class="section seals-sec"><div class="wrap">
   <div class="sec-head">${eyebrow('Selos')}<h2 class="h2">Selos <strong>Original grafMED</strong></h2><p>Arte final dos selos em desenvolvimento. Exibição ilustrativa.</p></div>
   <div class="seals">
     ${[['ORIGINAL', 'Original grafMED', 'Produto fabricado pela grafMED.'], ['DENTAL', 'Original grafDENTAL', 'Linha odontológica original.'], ['PARCEIRO', 'Parceiro credenciado', 'Distribuidor autorizado pela grafMED.']]
@@ -1106,10 +1029,10 @@ layout({
   active: '404',
   head: '<meta name="robots" content="noindex">',
   body: (r) => `
-<section class="hero hero-page hero--orange">${deco()}<div class="wrap narrow center">
+<section class="hero hero-page hero--light"><div class="wrap narrow center">
   <h1 class="display">Essa página <strong>mudou de endereço.</strong></h1>
   <p class="lead">O site da grafMED foi renovado. Encontre o que procura pelas linhas de produto ou fale com um especialista.</p>
-  <div class="hero-cta center"><a class="btn btn-ghost-white" href="${r('produtos/index.html')}">Ver produtos</a>${ctaSpecialist('Olá! Quero falar com um especialista grafMED.', 'btn-white')}</div>
+  <div class="hero-cta center"><a class="btn btn-outline" href="${r('produtos/index.html')}">Ver produtos</a>${ctaSpecialist('Olá! Quero falar com um especialista grafMED.')}</div>
 </div></section>
 `,
 });
