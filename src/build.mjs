@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, lines, extras, products, articles, faqs, testimonials, redirects, hotspots } from './data.mjs';
+import { site, lines, extras, products, articles, faqs, testimonials, redirects, hotspots, fitas, FITA_CORES, fitaFolha } from './data.mjs';
 import { config } from './config.mjs';
 import { ico } from './mock.mjs';
 
@@ -514,6 +514,16 @@ ${clientsBlock(r)}
   });
 }
 
+// Fitas identificadoras: seletor de padronagem e cor, com o código de cada fita (substitui a imagem do catálogo)
+const fitaPicker = () => `
+<div class="fitas" data-fitas>
+  <span class="lbl">Padronagens, cores e códigos</span>
+  <div class="fitas-tabs" role="radiogroup" aria-label="Padronagem">${fitas.map((g, i) => `<label class="chip"><input type="radio" name="fita-padrao" value="${g.id}"${i === 0 ? ' checked' : ''}><span>${g.nome}</span></label>`).join('')}</div>
+  ${fitas.map((g, gi) => `<div class="fitas-grid" data-g="${g.id}" role="radiogroup" aria-label="Cores: ${g.nome}"${gi ? ' hidden' : ''}>${g.itens.map(([cor, cod], i) => `<label class="fita-opt"><input type="radio" name="medida" value="${g.nome} · ${cor} · 16 205 ${cod}"${gi === 0 && i === 0 ? ' checked' : ''}><span class="fita-sw fx-${g.id} fx-c${cod}" style="--c:${FITA_CORES[cor]}" aria-hidden="true"></span><span class="fita-txt"><b>${cor}</b><small>16 205 ${cod}</small></span></label>`).join('')}</div>`).join('')}
+  <p class="fitas-sel">Selecionada: <b data-fita-sel>Sólidas · Amarelo · 16 205 0001</b></p>
+  <p class="fitas-folha"><b>Cada folha contém 308 fitas:</b> ${fitaFolha.join(' · ')}</p>
+</div>`;
+
 // PRODUTOS (páginas individuais)
 for (const p of products) {
   const l = lineBy(p.line);
@@ -574,6 +584,7 @@ for (const p of products) {
       <h1 class="h2">${esc(p.name)}</h1>
       <p class="lead dark">${esc(p.short)}</p>
       ${measures.length ? `<div class="measures"><span class="lbl">Medidas disponíveis</span><div class="chips" role="radiogroup" aria-label="Medida">${measures.map((m, i) => `<label class="chip"><input type="radio" name="medida" value="${esc(m)}"${i === 0 ? ' checked' : ''}><span>${esc(m)}</span></label>`).join('')}</div></div>` : ''}
+      ${p.id === 'fita-identificadora-para-instrumental-cirurgico' ? fitaPicker() : ''}
       <div class="buy">
         <div class="qty" data-qty><button type="button" aria-label="Diminuir quantidade" data-dec>−</button><input type="number" min="1" value="1" aria-label="Quantidade" data-qty-input><button type="button" aria-label="Aumentar quantidade" data-inc>+</button></div>
         <button class="btn btn-dark" type="button" data-add='${addPayload(p)}' data-add-detail>+ Adicionar ao orçamento</button>

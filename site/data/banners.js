@@ -16,7 +16,7 @@ window.GM_BANNERS = {
       tema: 'claro',
       botao: 'Conheça a grafDENTAL', link: 'produtos/grafdental.html',
       camadas: [
-        { img: 'assets/img/recorte/x-etiqueta-duplo-uso-grafdental.webp', x: 76, y: 70, w: 40, z: 5, rot: 10 },
+        { img: 'assets/img/indicador/dental-antes.webp', x: 76, y: 70, w: 40, z: 5, rot: 10 },
         { img: 'assets/img/recorte/x-grafdental-pacote.webp', x: 44, y: 50, w: 58, z: 3, rot: -6 },
       ],
       selos: [{ texto: 'Indicador azul para marrom', x: 4, y: 67 }, { texto: 'Conforme RDC 1.002', x: 54, y: 41 }],
@@ -58,7 +58,7 @@ window.GM_BANNERS = {
   grafdental: {
     tema: 'claro',
     camadas: [
-      { img: 'assets/img/recorte/x-etiqueta-duplo-uso-grafdental.webp', x: 76, y: 68, w: 40, z: 5, rot: 10 },
+      { img: 'assets/img/indicador/dental-antes.webp', x: 76, y: 68, w: 40, z: 5, rot: 10 },
       { img: 'assets/img/recorte/x-grafdental-pacote.webp', x: 44, y: 50, w: 58, z: 3, rot: -6 },
     ],
     selos: [{ texto: 'Conforme RDC 1002', x: 62, y: 14 }],

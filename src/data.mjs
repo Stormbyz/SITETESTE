@@ -144,3 +144,24 @@ export const hotspots = {
   'etiqueta-duplo-uso-vpph-para-etiquetadoras': [[38, 40, 'Para etiquetadoras', 'Agilidade na identificação da CME.'], [72, 72, 'Rolo VPPH', 'Material sem celulose, para baixa temperatura.'], [76, 34, 'Indicador para peróxido', 'Mudança de cor visível na liberação.']],
   'pulseiras-de-identificacao-hospitalar': [[52, 46, 'Identificação do paciente', 'Confortável e segura durante a internação.'], [76, 70, 'Cores de classificação', 'Para o Protocolo de Manchester.'], [34, 74, 'Campo para dados', 'Escrita manual ou impressão.']],
 };
+
+// Fitas identificadoras: cores, padronagens e códigos (catálogo grafMED enviado pela SPiCOM8, dez/2026)
+// Cada padronagem lista [cor, código]. O desenho de cada fita é feito em CSS (classe fx-<padrão>).
+export const FITA_CORES = {
+  Amarelo: '#F2E21B', 'Azul claro': '#1FA9E1', Azul: '#1F2E5E', Branca: '#FFFFFF', Branco: '#FFFFFF', Laranja: '#EF8A1E',
+  'Marrom claro': '#C9611E', Marrom: '#7A3E14', Prata: '#ABABAB', Preta: '#1B1B1B', Rosa: '#EE6FA0', Roxo: '#6B3A98',
+  'Roxo escuro': '#4A2470', Turquesa: '#3BB3A0', Verde: '#23683A', Vermelho: '#E3262B', Vinho: '#8A1C1C', Cinza: '#9C9C9C',
+  Bege: '#DDB892', Creme: '#FFF1C9',
+};
+export const fitas = [
+  { id: 'solidas', nome: 'Sólidas', itens: [['Amarelo', '0001'], ['Azul claro', '0002'], ['Azul', '0003'], ['Branca', '0004'], ['Laranja', '0005'], ['Marrom claro', '0006'], ['Marrom', '0007'], ['Prata', '0008'], ['Preta', '0009'], ['Rosa', '0010'], ['Roxo', '0011'], ['Roxo escuro', '0012'], ['Turquesa', '0013'], ['Verde', '0014'], ['Vermelho', '0015'], ['Vinho', '0016'], ['Cinza', '0017'], ['Bege', '0018'], ['Creme', '0019']] },
+  { id: 'diagonal', nome: 'Preto diagonal', itens: [['Amarelo', '1001'], ['Azul claro', '1002'], ['Azul', '1003'], ['Laranja', '1005'], ['Marrom claro', '1006'], ['Prata', '1008'], ['Rosa', '1010'], ['Roxo', '1011'], ['Roxo escuro', '1012'], ['Turquesa', '1013'], ['Verde', '1014'], ['Vermelho', '1015'], ['Vinho', '1016'], ['Cinza', '1017'], ['Bege', '1018'], ['Creme', '1019']] },
+  { id: 'fbrancas', nome: 'Faixas brancas', itens: [['Amarelo', '2001'], ['Azul claro', '2002'], ['Azul', '2003'], ['Laranja', '2005'], ['Marrom claro', '2006'], ['Marrom', '2007'], ['Prata', '2008'], ['Preta', '2009'], ['Rosa', '2010'], ['Roxo', '2011'], ['Roxo escuro', '2012'], ['Turquesa', '2013'], ['Verde', '2014'], ['Vermelho', '2015'], ['Vinho', '2016'], ['Cinza', '2017'], ['Bege', '2018'], ['Creme', '2019']] },
+  { id: 'fpretas', nome: 'Faixas pretas', itens: [['Amarelo', '3001'], ['Azul claro', '3002'], ['Azul', '3003'], ['Branca', '3004'], ['Laranja', '3005'], ['Marrom claro', '3006'], ['Marrom', '3007'], ['Prata', '3008'], ['Rosa', '3010'], ['Roxo', '3011'], ['Roxo escuro', '3012'], ['Turquesa', '3013'], ['Verde', '3014'], ['Vermelho', '3015'], ['Vinho', '3016'], ['Cinza', '3017'], ['Bege', '3018'], ['Creme', '3019']] },
+  { id: 'estrelas', nome: 'Estrelas', itens: [['Amarelo', '4001'], ['Azul claro', '4002'], ['Azul', '4003'], ['Verde', '4014'], ['Vermelho', '4015']] },
+  { id: 'redonda', nome: 'Redonda', itens: [['Amarelo', '5001'], ['Azul claro', '5002'], ['Azul', '5003'], ['Verde', '5014'], ['Vermelho', '5015']] },
+  { id: 'triangulo', nome: 'Triângulo', itens: [['Amarelo', '6001'], ['Azul claro', '6002'], ['Azul', '6003'], ['Verde', '6014'], ['Vermelho', '6015']] },
+  { id: 'variadas', nome: 'Variadas', itens: [['Amarelo', '7001'], ['Branco', '7004'], ['Vermelho', '7015']] },
+  { id: 'especiais', nome: 'Especiais', itens: [['Amarelo', '8001'], ['Vermelho', '8015']] },
+];
+export const fitaFolha = ['6 × 25,40 mm: 220 unid.', '6 × 38,10 mm: 44 unid.', '6 × 50,80 mm: 44 unid.'];

@@ -554,6 +554,16 @@
     // Mapa de ajustes v4 (P2): foto estática, sem zoom ao passar o mouse
   }
 
+  /* ---------- Fitas identificadoras: troca de padronagem e cor selecionada ---------- */
+  $$('[data-fitas]').forEach((box) => {
+    const sel = $('[data-fita-sel]', box);
+    box.addEventListener('change', (e) => {
+      const t = e.target;
+      if (t.name === 'fita-padrao') $$('[data-g]', box).forEach((g) => { g.hidden = g.dataset.g !== t.value; });
+      if (t.name === 'medida' && sel) sel.textContent = t.value;
+    });
+  });
+
   /* ---------- Abas do produto: ao abrir uma, a anterior fecha (P1) ---------- */
   $$('[data-acc-single]').forEach((acc) => {
     const items = $$('details', acc);

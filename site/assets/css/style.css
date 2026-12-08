@@ -1276,3 +1276,36 @@ input.invalid, select.invalid, textarea.invalid { border-color: #D2553F; }
    e só a faixa do indicador mudar */
 .ba-b-wrap { inset: auto; top: 0; left: 7%; right: 7%; padding-top: 7%; }
 .ba-b-wrap img { width: 100%; }
+
+/* Fitas identificadoras: seletor de padronagem/cor com o código (no lugar da imagem do catálogo) */
+.fitas { margin: 4px 0 20px; }
+.fitas .lbl { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 10px; }
+.fitas-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.fitas-tabs .chip span { padding: 6px 10px; font-size: .78rem; }
+.fitas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 2px; }
+.fitas-grid[hidden] { display: none; }
+.fita-opt { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: var(--r-sm); background: #fff; cursor: pointer; transition: border-color .2s; }
+.fita-opt:hover { border-color: var(--o3); }
+.fita-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.fita-opt:has(input:checked) { border-color: var(--btn); box-shadow: 0 0 0 1px var(--btn); }
+.fita-opt input:focus-visible + .fita-sw { outline: 2px solid var(--btn); outline-offset: 2px; }
+.fita-txt { display: grid; line-height: 1.2; min-width: 0; }
+.fita-txt b { font-size: .8rem; font-weight: 600; color: var(--ink); }
+.fita-txt small { font-size: .74rem; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* a fita: tira arredondada na proporção da fita real */
+.fita-sw { flex: none; width: 58px; height: 16px; border-radius: 8px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); overflow: hidden; display: flex; align-items: center; justify-content: space-evenly; font-size: 10px; line-height: 1; color: #fff; }
+.fx-diagonal { background: repeating-linear-gradient(115deg, var(--c) 0 5px, #1B1B1B 5px 6.5px); }
+.fx-fbrancas { background: linear-gradient(var(--c) 0 20%, #fff 20% 34%, var(--c) 34% 66%, #fff 66% 80%, var(--c) 80%); }
+.fx-fpretas { background: linear-gradient(var(--c) 0 20%, #111 20% 34%, var(--c) 34% 66%, #111 66% 80%, var(--c) 80%); }
+.fx-estrelas::before { content: '★★★★★'; letter-spacing: 1px; }
+.fx-redonda::before { content: '●●●●●'; letter-spacing: 1px; }
+.fx-triangulo::before { content: '▲▲▲▲▲'; letter-spacing: 1px; }
+.fx-c7001::before { content: '☺☺☺☺'; color: #1B1B1B; font-size: 11px; }
+.fx-c7004::before { content: '♥♥♥♥'; color: #E3262B; }
+.fx-c7015::before { content: '♥♥♥♥'; color: #fff; }
+.fx-c8001 { background: linear-gradient(#F2E21B 0 18%, #2E9B3E 18% 34%, #F2E21B 34% 44%, #E3262B 44% 56%, #F2E21B 56% 66%, #2E9B3E 66% 82%, #F2E21B 82%); }
+.fx-c8015 { background: linear-gradient(#E3262B 0 18%, #1FA9E1 18% 34%, #E3262B 34% 44%, #1F2E5E 44% 56%, #E3262B 56% 66%, #1FA9E1 66% 82%, #E3262B 82%); }
+.fitas-sel { margin: 12px 0 4px; font-size: .86rem; color: var(--ink-2); }
+.fitas-sel b { color: var(--ink); }
+.fitas-folha { margin: 0; font-size: .8rem; color: var(--ink-2); }
+.fitas-folha b { color: var(--ink); font-weight: 600; }
