@@ -3,7 +3,7 @@
   "id": "bercos-ou-placas-em-espuma-de-poliuretano",
   "line": "conversao-materia-prima",
   "name": "Berços ou Placas em Espuma de Poliuretano",
-  "short": "Sempre pensando em solucionar os problemas encontrados no mercado, de forma conjunta entre a indústria e a indústria de transformação, a grafMED realiza os projetos respeitando a confiabilidade e a confidencialidade acordadas.",
+  "short": "Berços e placas de espuma de poliuretano desenvolvidos em conjunto com a sua indústria, com total confidencialidade.",
   "tabs": [
    [
     "Uso",
@@ -30,7 +30,7 @@
   "id": "etiqueta-de-fracionamento",
   "line": "rotulos-etiquetas",
   "name": "Etiqueta de Fracionamento",
-  "short": "Você pode imprimir uma cartela de etiquetas que agrupa um lote e assim que o fracionamento vai sendo executado, as etiquetas são removidas e aplicadas nas embalagens individuais.",
+  "short": "Uma cartela agrupa o lote e, conforme o fracionamento avança, cada etiqueta é removida e aplicada na embalagem individual.",
   "tabs": [
    [
     "Uso",
@@ -237,7 +237,7 @@
    ],
    [
     "Características",
-    "Tarja com indicador químico de processo para esterilização a vapor Tipo 1(“ROSE/VERMELHO”: tinta especial termocrômica para autoclave Vapor);\nEtiqueta Colorida Duplo Uso: vem com dupla camada de adesivos, uma para fixar na embalagem a ser esterilizada e outra que será destacada após a esterilização para registro em prontuário. Adesivo desenvolvido para suportar vácuo e temperatura do processo;\nMatéria prima apropriada para processo de esterilização Vapor;\nPode ser fixada em qualquer tipo de embalagem como as de tecido, SMS, papel grau cirúrgico, etc"
+    "Tarja com indicador químico de processo para esterilização a vapor Tipo 1(“ROSE/VERMELHO”: tinta especial termocrômica para autoclave Vapor);\nEtiqueta Colorida Duplo Uso: vem com dupla camada de adesivos, uma para fixar na embalagem a ser esterilizada e outra que será destacada após a esterilização para registro em prontuário. Adesivo desenvolvido para suportar a temperatura do processo;\nMatéria prima apropriada para processo de esterilização Vapor;\nPode ser fixada em qualquer tipo de embalagem como as de tecido, SMS, papel grau cirúrgico, etc"
    ],
    [
     "Diferenciais",
@@ -293,7 +293,7 @@
   "id": "etiqueta-duplo-uso-para-esterilizacao",
   "line": "cme-hospitalar",
   "name": "Etiqueta Duplo Uso para Esterilização",
-  "short": "Garanta a rastreabilidade segura de materiais sensíveis ao calor com nossa etiqueta de duplo uso para esterilização a plasma de peróxido de hidrogênio (VPPH).",
+  "short": "Rastreabilidade para materiais sensíveis ao calor: etiqueta duplo uso para esterilização a plasma de peróxido de hidrogênio (VPPH).",
   "tabs": [
    [
     "Uso",
@@ -313,7 +313,7 @@
    ],
    [
     "Especificações técnicas",
-    "Característica :: Especificação\nCódigo Base :: 1121010011\nMétodo de Esterilização :: Vapor de Plasma de Peróxido de Hidrogênio (VPPH)\nIndicador Químico :: Tipo 1\nMudança de Cor :: De Rosa/Vermelho para Amarelo\nTemperatura Suportada :: Até 80ºC\nMaterial :: Sintético, isento de celulose\nAdesivo :: Desenvolvido para suportar vácuo\nCompatibilidade :: Tecido, SMS, papel grau cirúrgico, etc.\nConformidade :: RDC-15 (Artigos 83, 84, 85)"
+    "Característica :: Especificação\nMétodo de Esterilização :: Vapor de Plasma de Peróxido de Hidrogênio (VPPH)\nIndicador Químico :: Tipo 1\nMudança de Cor :: De Rosa/Vermelho para Amarelo\nTemperatura Suportada :: Até 80 °C\nMaterial :: Sintético, isento de celulose\nAdesivo :: Suporta esterilização VPPH\nCompatibilidade :: Tecido, SMS, papel grau cirúrgico, etc.\nConformidade :: RDC-15 (Artigos 83, 84, 85)"
    ],
    [
     "Registro M.S.",
@@ -407,7 +407,7 @@
   "id": "etiqueta-duplo-uso-para-rastreio-de-material-desinfetado",
   "line": "cme-hospitalar",
   "name": "Etiqueta Duplo Uso para Rastreio de Material Desinfetado",
-  "short": "Desenvolvida com foco em rastreabilidade, essa etiqueta facilita e organiza o controle de materiais desinfetados, oferecendo mais segurança ao processo.",
+  "short": "Organiza e rastreia o controle de materiais desinfetados, com mais segurança no processo.",
   "tabs": [
    [
     "Uso",
@@ -415,7 +415,7 @@
    ],
    [
     "Características",
-    "Etiqueta duplo uso com aba lateral para fácil remoção e legenda indicativa;\nSuporta vácuo e temperatura de processo, resiste até 80ºC."
+    "Etiqueta duplo uso com aba lateral para fácil remoção e legenda indicativa;\nSuporta a temperatura de processo, resiste até 80 °C."
    ],
    [
     "Diferenciais",
@@ -509,7 +509,7 @@
   "id": "etiqueta-n95-para-esterilizacao-de-mascara",
   "line": "cme-hospitalar",
   "name": "Etiqueta N95 para esterilização de máscara",
-  "short": "Etiquetas com indicador de processo classe 1 para esterilização de máscaras de uso individual N95, NÃO PODE SER UTILIZADA POR OUTRO PROFISSIONAL DA SAÚDE PÓS ESTERILIZAÇÃO, em casos de falta de EPIs.",
+  "short": "Indicador de processo Tipo 1 para esterilizar máscaras N95 de uso individual na falta de EPIs. Não pode ser usada por outro profissional após a esterilização.",
   "tabs": [
    [
     "Uso",
@@ -517,7 +517,7 @@
    ],
    [
     "Características",
-    "Com indicador de Processo Tipo 1;\nSem celulose, ideal para esterilização VPPH(Vapor/Plasma Peróxido de Hidrogênio);\nSuporta vácuo e temperatura de processo."
+    "Com indicador de Processo Tipo 1;\nSem celulose, ideal para esterilização VPPH(Vapor/Plasma Peróxido de Hidrogênio);\nSuporta a temperatura de processo."
    ],
    [
     "Diferenciais",
@@ -565,7 +565,7 @@
    ],
    [
     "Especificações técnicas",
-    "Característica :: Especificação\nMétodo de Esterilização :: Autoclave a Vapor\nIndicador Químico :: Tipo 1\nMudança de Cor :: De Rosa para Marrom/Preto\nTemperatura Suportada :: Até 150ºC\nAdesivo :: Desenvolvido para suportar vácuo\nMedidas Padrão :: 25mm x 26mm e 26mm x 28mm"
+    "Característica :: Especificação\nMétodo de Esterilização :: Autoclave a Vapor\nIndicador Químico :: Tipo 1\nMudança de Cor :: De Rosa para Marrom/Preto\nTemperatura Suportada :: Até 134 °C\nAdesivo :: Suporta esterilização a vapor\nMedidas Padrão :: 25mm x 26mm e 26mm x 28mm"
    ],
    [
     "Registro M.S.",
@@ -591,7 +591,7 @@
   "id": "etiqueta-para-multiplas-checagens",
   "line": "rotulos-etiquetas",
   "name": "Etiqueta para Múltiplas Checagens",
-  "short": "Etiquetas adesivas que podem ser aplicadas e removidas duas vezes, solução com várias áreas de meio corte para que em cada etapa do processo partes da etiqueta sejam removidas e possibilita várias aplicações.",
+  "short": "Várias áreas de meio corte: em cada etapa do processo, uma parte da etiqueta é removida e aplicada. Pode ser aplicada e removida duas vezes.",
   "tabs": [
    [
     "Uso",
@@ -718,7 +718,7 @@
   "id": "filtro-circular-de-papel-hidrofobo-para-containers",
   "line": "cme-hospitalar",
   "name": "Filtro Circular de Papel Hidrófobo para Containers",
-  "short": "Garanta a barreira estéril em seus containers com nosso filtro de papel hidrófobo de uso único, com indicador químico Tipo 1 integrado para validação do processo de esterilização a vapor.",
+  "short": "Filtro de papel hidrófobo de uso único que garante a barreira estéril do container, com indicador químico Tipo 1 para esterilização a vapor.",
   "tabs": [
    [
     "Uso",
@@ -760,7 +760,7 @@
   "id": "fita-fixadora-fecho-de-contato-velcro",
   "line": "conversao-materia-prima",
   "name": "Fita Fixadora Fecho de Contato - Velcro",
-  "short": "O Fecho de Contato consiste de duas etiquetas de nylon, uma coberta com inúmeros ganchinhos flexíveis e a outra com pequenas argolas, que se prendem firmemente quando apertadas.",
+  "short": "Duas faixas de nylon, uma com ganchos flexíveis e outra com pequenas argolas, que se prendem firmemente quando pressionadas.",
   "tabs": [
    [
     "Uso",
@@ -867,7 +867,7 @@
   "id": "placas-de-identificacao",
   "line": "conversao-materia-prima",
   "name": "Placas de Identificação",
-  "short": "Multiuso, utilizadas para identificar itens em farmácias, almoxarifados, CME, logística, clínicas, hospital em geral, construtoras, empresas de engenharia, indústria alimentícia, bares e restaurantes, etc.",
+  "short": "Placas multiuso para identificar itens em farmácias, almoxarifados, CME, logística, hospitais, indústrias e restaurantes.",
   "tabs": [
    [
     "Uso",
@@ -894,7 +894,7 @@
   "id": "protetor-de-policarbonato-para-instrumental-cirurgico",
   "line": "cme-hospitalar",
   "name": "Protetor de Policarbonato para Instrumental Cirúrgico",
-  "short": "Proteja as pontas de instrumentais cirúrgicos contra riscos e batidas com nosso protetor de policarbonato de alta resistência e fácil utilização.",
+  "short": "Protetor de policarbonato de alta resistência que protege as pontas dos instrumentais cirúrgicos contra riscos e batidas.",
   "tabs": [
    [
     "Características",
@@ -1128,7 +1128,6 @@
   "source": "",
   "imgs": [
    "assets/img/indicador/dental-antes.webp",
-   "assets/img/recorte/etiqueta-duplo-uso-grafdental.webp",
    "assets/img/galeria/etiqueta-duplo-uso-grafdental-0.webp",
    "assets/img/galeria/etiqueta-duplo-uso-grafdental-1.webp",
    "assets/img/galeria/etiqueta-duplo-uso-grafdental-2.webp",

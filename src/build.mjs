@@ -218,7 +218,7 @@ const indicatorSim = (r, compact = false, azul = false) => `
     <div class="ind-copy reveal">
       <p class="box-tag">Indicador químico Tipo 1</p>
       <h2 class="h2">Entenda como funciona <strong>a mudança de cor na esterilização.</strong></h2>
-      <p class="muted">A faixa indicadora da etiqueta grafMED sai da fábrica ${azul ? 'azul' : 'rosa'} e fica marrom depois do ciclo a vapor. Arraste o controle da barra da autoclave para a direita e veja a faixa mudar de cor. Gire e aproxime para ver o indicador de perto.</p>
+      <p class="muted">A faixa indicadora da etiqueta grafMED sai da fábrica ${azul ? 'azul' : 'rosa'} e fica marrom depois do ciclo a vapor. Arraste a barra da autoclave e veja a faixa mudar de cor.</p>
       <div class="ind-panel">
         <div class="ind-row"><span>Autoclave a vapor</span><b data-ind-temp>25 °C</b></div>
         <div class="ind-bar ind-drag" data-track><i data-ind-bar></i><button class="pull" type="button" data-pull role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Arraste para a direita para simular a esterilização"><span class="pull-grip" aria-hidden="true"></span>Arraste</button></div>
@@ -244,7 +244,7 @@ const indicatorSim = (r, compact = false, azul = false) => `
 const INDICATOR = {
   'etiqueta-duplo-uso-para-esterilizacao-a-vapor': { a: 'assets/img/indicador/cme-antes.webp', b: 'assets/img/indicador/cme-depois.webp', ca: 'Rosa', cb: 'Marrom', mode: 'fade', txt: 'A faixa do indicador químico Tipo 1 sai da fábrica rosa e fica marrom depois do ciclo a vapor.' },
   'etiqueta-grafdental-duplo-uso-esterilizacao-a-vapor': { a: 'assets/img/indicador/grafdental-vapor-antes.webp', b: 'assets/img/indicador/grafdental-vapor-depois.webp', ca: 'Azul', cb: 'Marrom', mode: 'fade', txt: 'Na grafDENTAL, a faixa do indicador muda de azul para marrom depois da autoclave.' },
-  'etiqueta-duplo-uso-grafdental': { a: 'assets/img/indicador/dental-antes.webp', b: 'assets/img/indicador/dental-depois.webp', ca: 'Azul', cb: 'Marrom', txt: 'Na grafDENTAL, a faixa do indicador muda de azul para marrom depois da autoclave.' },
+  'etiqueta-duplo-uso-grafdental': { a: 'assets/img/indicador/dental-antes.webp', b: 'assets/img/indicador/dental-depois.webp', ca: 'Azul', cb: 'Marrom', mode: 'fade', txt: 'Na grafDENTAL, a faixa do indicador muda de azul para marrom depois da autoclave.' },
 };
 const beforeAfter = (r, d) => `
 <section class="section ba-sec">${hexes('white', 'left')}<div class="wrap ba-in">
@@ -444,7 +444,7 @@ ${homeHero(r)}
   <div class="wrap week">
     <div class="week-media" data-week-media></div>
     <div class="week-body">
-      <p class="selo"><span class="pulse" aria-hidden="true"></span> Mais vendido da semana · <span data-week-label>semana</span></p>
+      <p class="selo"><span class="pulse" aria-hidden="true"></span> <span>Mais vendido da semana · <span data-week-label>semana</span></span></p>
       <h2 class="h2" data-week-name>Destaque da semana</h2>
       <p data-week-desc></p>
       <ul class="week-points" data-week-points></ul>
@@ -858,9 +858,9 @@ ${pageHero(r, 'quem-somos', { crumbs: [['Quem somos']], selo: 'Quem somos', titl
   <div class="prose reveal">
     ${eyebrow('Nossa história')}
     <h2 class="h2">Nascemos para resolver <strong>a rastreabilidade na esterilização.</strong></h2>
-    <p>Maurício Calicchio e Luís Henrique Batista perceberam uma oportunidade em um mercado que ainda engatinhava no Brasil e fundaram, há mais de duas décadas, a grafMED. Hoje a empresa está presente em todo o território nacional por meio de distribuidores e consultores.</p>
-    <p>Somos uma gráfica especializada em etiquetas médicas para rastreabilidade, usadas durante todo o fluxo de processamento de materiais na CME. Nossas soluções usam tecnologia de ponta totalmente nacional, o que protege os clientes da volatilidade do câmbio e do mercado externo.</p>
-    <p>Construímos soluções sólidas e versáteis, uma equipe experiente e homologada e um atendimento reconhecidamente caprichado. Seguimos em expansão para logística, indústria alimentícia, farmacêutica, veterinária, engenharia e construção.</p>
+    <p>Há mais de duas décadas, Maurício Calicchio e Luís Henrique Batista viram uma oportunidade em um mercado que engatinhava no Brasil e fundaram a grafMED. Hoje atendemos todo o país com distribuidores e consultores.</p>
+    <p>Somos uma gráfica especializada em etiquetas médicas para rastreabilidade em todo o fluxo da CME. Com tecnologia 100% nacional, protegemos nossos clientes da variação do câmbio.</p>
+    <p>Soluções sólidas, equipe experiente e atendimento caprichado. Seguimos em expansão para logística, alimentos, farmacêutica, veterinária, engenharia e construção.</p>
   </div>
   <div class="about-visual reveal">
     <img src="${r('assets/img/recorte/composicao-produtos-grafmed-v2.webp')}" alt="Produtos grafMED: etiquetas, filtros, contêineres e etiquetas para seringas" loading="lazy">

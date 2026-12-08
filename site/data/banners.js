@@ -41,9 +41,11 @@ window.GM_BANNERS = {
       tema: 'claro',
       botao: 'Conheça', link: 'produtos/cme-hospitalar/etiquetas-adesivas-para-seringas.html',
       camadas: [
-        { img: 'assets/img/recorte/etiquetas-adesivas-para-seringas.webp', x: 52, y: 50, w: 92, z: 3, rot: -3 },
+        { img: 'assets/img/recorte/etiquetas-adesivas-para-seringas.webp', x: 30, y: 62, w: 62, z: 2, rot: -3 },
+        { img: 'assets/img/recorte/seringa-diazepam.webp', x: 66, y: 44, w: 48, z: 4, rot: -4 },
+        { img: 'assets/img/recorte/seringa-antibioticos.webp', x: 86, y: 54, w: 44, z: 5, rot: 6 },
       ],
-      selos: [{ texto: 'Conforme ISO 26825', x: 4, y: 78 }],
+      selos: [{ texto: 'Conforme ISO 26825', x: 4, y: 86 }],
     },
   ],
   'cme-hospitalar': {

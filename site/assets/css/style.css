@@ -1312,3 +1312,8 @@ input.invalid, select.invalid, textarea.invalid { border-color: #D2553F; }
 /* Antes à esquerda (laranja), Depois à direita (marrom) */
 .ba-line span:first-child { background: var(--btn); }
 .ba-line span:last-child { background: #5C2612; }
+
+/* Mobile (G6): colunas de grid não podem passar da largura da tela (miniaturas, tabelas) */
+.hero-in > *, .product-in > *, .week > *, .ind-in > *, .two > *, .two-col > *, .contact > *, .quote > * { min-width: 0; }
+.week-body .selo { max-width: 100%; }
+@media (max-width: 560px) { .week-body .selo { font-size: .8rem; } }
