@@ -338,7 +338,7 @@ ${body(r)}
     ${deco()}
     <div class="wrap ftr-cta-in">
       <p>Antes de comprar etiquetas, <strong>converse com quem entende do assunto.</strong></p>
-      ${ctaSpecialist('Olá! Vim pelo site da grafMED.', ORANGE ? 'btn-white' : '')}
+      ${ORANGE ? '' : ctaSpecialist('Olá! Vim pelo site da grafMED.')}
       <img src="${r(ORANGE ? 'assets/img/marca/logo-branco.webp' : 'assets/img/marca/logo.webp')}" alt="grafMED" width="170" height="56" loading="lazy">
     </div>
   </div>
