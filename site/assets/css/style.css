@@ -1271,3 +1271,8 @@ input.invalid, select.invalid, textarea.invalid { border-color: #D2553F; }
 .lab-img img { width: 100%; height: 100%; object-fit: contain; padding: 2%; }
 .lab:hover .lab-img img { transform: scale(1.03); }
 .lab-img img[src*="processo-conversao"] { padding: 2%; }
+
+/* Antes/Depois: a imagem de cima usa o mesmo recuo da de baixo (7% da largura), para ficarem rentes
+   e só a faixa do indicador mudar */
+.ba-b-wrap { inset: auto; top: 0; left: 7%; right: 7%; padding-top: 7%; }
+.ba-b-wrap img { width: 100%; }
