@@ -1186,11 +1186,8 @@ input.invalid, select.invalid, textarea.invalid { border-color: #D2553F; }
 /* DC1 + G2: banners e faixas em branco total (laranja só na Conversão) */
 .hero--light, .hero-home { background: #fff; }
 .hero-home, .hero-page.hero--light { border-bottom: 1.5px solid var(--line); }
-.numbers { background: #fff; color: var(--ink); padding-bottom: clamp(60px, 7vw, 100px); }
-.numbers::before, .numbers::after { content: none; }
-.numbers-title { color: var(--ink); }
-.numbers-title strong { color: var(--o-title) !important; }
-.numbers .stat { border: 1.5px solid var(--line); box-shadow: none; }
+/* Números: volta o visual laranja com onda (pedido grafMED), com as informações novas */
+.numbers { background: linear-gradient(118deg, #DB720F 0%, #E9820F 50%, #F39A1C 100%); color: #fff; }
 .ftr-cta { background: #fff; color: var(--ink); border-top: 1.5px solid var(--line); }
 .ftr-cta.is-orange { background: var(--grad); color: #fff; border-top: 0; }
 .ftr-cta-in p strong { color: var(--o-title); }
