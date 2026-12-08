@@ -1257,3 +1257,14 @@ input.invalid, select.invalid, textarea.invalid { border-color: #D2553F; }
 .sw-blue { background: #3F7FD6; }
 .ind-azul .ind-bar { background: #D6E4F7; }
 .ind-azul .ind-bar i { background: linear-gradient(90deg, #3F7FD6, #6A4A5A 60%, #4E2A16); }
+
+/* Indicadores do banner da Home: o traço do slide atual fica laranja e maior; os outros, cinza.
+   Com o mouse sobre o banner (pausado) o traço atual aparece cheio. */
+.hero-home .dots button { width: 34px; transition: width .35s var(--ease); }
+.hero-home .dots button[aria-selected="true"] { width: 64px; }
+.hero-home .dots i, .hero-home.light-on .dots i { height: 4px; background: #D9D9D9; }
+.hero-home .dots [aria-selected="true"] i { background: rgba(239, 126, 8, .28); }
+.hero-home .dots i::after, .hero-home.light-on .dots i::after { background: var(--btn); }
+.hero-home.paused .dots [aria-selected="true"] i::after { animation: none; transform: scaleX(1); }
+.hero-home .dots button:hover i { background: #BDBDBD; }
+@media (prefers-reduced-motion: reduce) { .hero-home .dots [aria-selected="true"] i::after { animation: none; transform: scaleX(1); } }

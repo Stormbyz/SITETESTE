@@ -135,7 +135,7 @@
       slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
       dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
       car.classList.toggle('light-on', slides[i].classList.contains('hero--light'));
-      car.style.background = slides[i].classList.contains('hero--light') ? 'var(--grad-soft)' : '';
+      // Mapa v4 (DC1): fundo sempre branco, sem trocar a cor do banner por slide
       restart();
     };
     const restart = () => { clearTimeout(timer); if (!reduce && !car.classList.contains('paused')) timer = setTimeout(() => go(i + 1), DUR); };
