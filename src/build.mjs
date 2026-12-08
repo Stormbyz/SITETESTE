@@ -1,5 +1,6 @@
 // Gerador estático do site grafMED. Uso: node src/build.mjs
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, lines, extras, products, articles, faqs, testimonials, redirects, hotspots, fitas, FITA_CORES, fitaFolha } from './data.mjs';
@@ -8,6 +9,14 @@ import { ico } from './mock.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const pages = [];
+writeFileSync(join(ROOT, 'assets/js/config.js'), `// Gerado a partir de src/config.mjs\nwindow.GM_CONFIG = ${JSON.stringify(config, null, 2)};\n`);
+
+// versão de cada arquivo (muda quando o conteúdo muda): o navegador baixa de novo após cada atualização
+const VER = {};
+const ver = (p) => {
+  if (!(p in VER)) { try { VER[p] = createHash('md5').update(readFileSync(join(ROOT, p))).digest('hex').slice(0, 8); } catch { VER[p] = ''; } }
+  return VER[p] ? `?v=${VER[p]}` : '';
+};
 
 // banners editáveis (site/data/banners.js)
 const BANNERS = (() => {
@@ -286,8 +295,8 @@ function layout({ path, title, desc, body, schema = [], active = '', head = '', 
 <link rel="icon" href="${r('assets/img/favicon.png')}" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${r('assets/css/style.css')}">
-<script src="${r('assets/js/config.js')}"></script>
+<link rel="stylesheet" href="${r('assets/css/style.css')}${ver('assets/css/style.css')}">
+<script src="${r('assets/js/config.js')}${ver('assets/js/config.js')}"></script>
 <script src="${r('assets/js/tracking.js')}"></script>
 ${head}
 ${[orgSchema, ...schema].map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
@@ -404,10 +413,10 @@ ${wa('Olá! Vim pelo site da grafMED e quero falar com um especialista.', `${waI
   <div><button class="btn btn-outline btn-sm" type="button" data-cookie-deny>Somente essenciais</button><button class="btn btn-primary btn-sm" type="button" data-cookie-ok>Aceitar</button></div>
 </div>
 
-<script src="${r('data/banners.js')}"></script>
-<script src="${r('data/destaques.js')}"></script>
-<script src="${r('assets/js/app.js')}"></script>
-${three ? `<script src="${r('assets/vendor/three.min.js')}"></script>\n<script src="${r('assets/js/scenes.js')}"></script>` : ''}
+<script src="${r('data/banners.js')}${ver('data/banners.js')}"></script>
+<script src="${r('data/destaques.js')}${ver('data/destaques.js')}"></script>
+<script src="${r('assets/js/app.js')}${ver('assets/js/app.js')}"></script>
+${three ? `<script src="${r('assets/vendor/three.min.js')}"></script>\n<script src="${r('assets/js/scenes.js')}${ver('assets/js/scenes.js')}"></script>` : ''}
 </body>
 </html>
 `;
@@ -941,7 +950,7 @@ ${pageHero(r, 'canal-parceiro', { crumbs: [['Canal Parceiro']], selo: 'Programa 
     </form>
   </div>
 </div></section>
-<script src="data/parceiros.js"></script>
+<script src="data/parceiros.js${ver('data/parceiros.js')}"></script>
 `,
 });
 
@@ -1050,7 +1059,7 @@ layout({
 });
 
 // ---------- arquivos de apoio ----------
-writeFileSync(join(ROOT, 'assets/js/config.js'), `// Gerado a partir de src/config.mjs\nwindow.GM_CONFIG = ${JSON.stringify(config, null, 2)};\n`);
+// config.js é escrito no início do build, para entrar na versão dos arquivos
 // só cria o arquivo se ele não existir, para não apagar as edições da equipe
 if (!existsSync(join(ROOT, 'data/destaques.js'))) writeFileSync(
   join(ROOT, 'data/destaques.js'),
