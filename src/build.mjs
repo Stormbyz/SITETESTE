@@ -32,8 +32,8 @@ const arrow = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
 const wa = (msg, label, cls = 'btn btn-wa', attrs = '') =>
   `<a class="${cls}" data-wa="${esc(msg)}" href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" ${attrs}>${label}</a>`;
 
-const ctaSpecialist = (msg = 'Olá! Quero falar com um especialista grafMED.', extra = '') =>
-  wa(msg, `<span class="pulse" aria-hidden="true"></span>${waIcon}<span>Fale com um especialista</span>`, `btn btn-primary btn-pulse ${extra}`, 'data-track="whatsapp"');
+const ctaSpecialist = (msg = 'Olá! Quero falar com um especialista grafMED.', extra = '', label = 'Fale com um especialista') =>
+  wa(msg, `<span class="pulse" aria-hidden="true"></span>${waIcon}<span>${label}</span>`, `btn btn-primary btn-pulse ${extra}`, 'data-track="whatsapp"');
 
 const eyebrow = (t) => `<p class="eyebrow">${t}</p>`;
 
@@ -125,12 +125,12 @@ const clientsBlock = (r, title = true) => `
   </div>
 </section>`;
 
-const ctaBand = (title, text, msg) => `
+const ctaBand = (title, text, msg, label) => `
 <section class="cta-band${ORANGE ? ' is-orange' : ''}">
   ${deco()}
   <div class="wrap cta-in reveal">
-    <div><h2 class="h2">${title}</h2><p>${text}</p></div>
-    <div class="cta-actions">${ctaSpecialist(msg, ORANGE ? 'btn-white btn-lg btn-cta' : 'btn-lg')}<button class="btn ${ORANGE ? 'btn-ghost-white' : 'btn-outline'}" type="button" data-open-form>Prefiro deixar meus dados</button></div>
+    <div><h2 class="h2">${title}</h2>${text ? `<p>${text}</p>` : ''}</div>
+    <div class="cta-actions">${ctaSpecialist(msg, ORANGE ? 'btn-white btn-lg btn-cta' : 'btn-lg', label)}<button class="btn ${ORANGE ? 'btn-ghost-white' : 'btn-outline'}" type="button" data-open-form>Prefiro deixar meus dados</button></div>
   </div>
 </section>`;
 
@@ -186,6 +186,7 @@ function homeHero(r) {
           <div class="hero-copy">
             <p class="selo">${s.selo || ''}</p>
             <${H} class="display">${s.titulo}</${H}>
+            ${s.texto ? `<p class="lead">${s.texto}</p>` : ''}
             <div class="hero-cta">${ctaSpecialist('Olá! Vim pela página inicial e quero falar com um especialista grafMED.', 'btn-lg')}<a class="btn btn-outline btn-lg" href="${r(s.link)}">${s.botao} ${arrow}</a></div>
           </div>
           ${stage(r, s, i === 0)}
@@ -618,7 +619,7 @@ ${pageHero(r, 'conversao-materia-prima', { crumbs: [['Produtos', 'produtos/index
   </div>
 </div></section>
 
-${ctaBand('Mande seu material. <strong>A gente converte.</strong>', 'Descreva o que precisa e receba o orçamento pelo WhatsApp.', 'Olá! Quero um orçamento de conversão de matéria-prima.')}
+${ctaBand('Sua matéria-prima, nosso processo, <strong>o seu produto.</strong>', '', 'Olá! Quero um orçamento de conversão de matéria-prima.', 'Quero um orçamento de conversão')}
 `,
 });
 
