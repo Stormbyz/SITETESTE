@@ -94,12 +94,23 @@
     const cc = comp.getContext('2d');
     const strip = document.createElement('canvas'); strip.width = LABEL.stripeW + 40; strip.height = LABEL.H;
     const sc = strip.getContext('2d');
+    // Mapa v4 (H4): na versão CME a etiqueta usa a arte real (faixa rosa antes, marrom depois)
+    let SX = LABEL.stripeX, onArt = () => compose();
+    if (START === PINK) {
+      const base = (($('script[src*="scenes.js"]') || {}).src || '').replace(/assets\/js\/scenes\.js.*$/, '');
+      const load = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = base + src; });
+      Promise.all([load('assets/img/indicador/cme-antes.webp'), load('assets/img/indicador/cme-depois.webp')]).then(([a, b]) => {
+        [[pinkCv, a], [brownCv, b]].forEach(([cv, im]) => { const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); });
+        SX = 32; strip.width = Math.round(LABEL.W * 56 / 673);
+        onArt();
+      }).catch(() => {});
+    }
     const compose = () => {
       cc.clearRect(0, 0, comp.width, comp.height);
       cc.drawImage(pinkCv, 0, 0);
       if (p > 0.001) {
         // a tinta reage de baixo para cima, com borda irregular
-        const x0 = LABEL.stripeX - 20, edge = LABEL.H * (1 - p * 1.12);
+        const x0 = SX - 20, edge = LABEL.H * (1 - p * 1.12);
         sc.globalCompositeOperation = 'source-over';
         sc.clearRect(0, 0, strip.width, strip.height);
         sc.drawImage(brownCv, x0, 0, strip.width, strip.height, 0, 0, strip.width, strip.height);
@@ -160,6 +171,7 @@
     const rim = new T.DirectionalLight(0xffd7a8, 0.35); rim.position.set(4, -2, -3); scene.add(rim);
 
     const tex = new T.CanvasTexture(comp);
+    onArt = () => { compose(); tex.needsUpdate = true; };
     tex.encoding = T.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const LW = 4.4, LH = LW * LABEL.H / LABEL.W;
     const geo = new T.PlaneGeometry(LW, LH, 80, 10);
