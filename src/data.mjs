@@ -35,7 +35,7 @@ export const lines = [
     audience: 'Dentistas, clínicas e distribuidores dentais',
     title: 'A esterilização do consultório, <strong>conforme a RDC 1002.</strong>',
     text: 'A linha grafDENTAL leva a rastreabilidade da CME hospitalar para a rotina do consultório odontológico, de forma simples e prática.',
-    img: 'assets/img/recorte/x-grafdental-pacote.webp', original: true, norms: ['RDC 1002/2025 ANVISA'],
+    img: 'assets/img/recorte/grafdental-pacote-azul.webp', original: true, norms: ['RDC 1002/2025 ANVISA'],
   },
   {
     slug: 'rotulos-etiquetas', chip: 'RÓTULOS', name: 'Rótulos e Etiquetas',
@@ -107,7 +107,7 @@ export const testimonials = [
 // Etapas do ciclo (seção com rolagem na Home)
 export const cycle = [
   ['01', 'Preparo', 'O material é limpo, inspecionado e embalado.', 'assets/img/fotos/cme-equipe.webp'],
-  ['02', 'Identificação', 'A etiqueta grafMED registra lote, data, validade e responsável.', 'assets/img/fotos/grafdental-pacote.webp'],
+  ['02', 'Identificação', 'A etiqueta grafMED registra lote, data, validade e responsável.', 'assets/img/fotos/grafdental-pacote-azul.webp'],
   ['03', 'Esterilização', 'Na autoclave, o indicador químico Tipo 1 muda de cor.', 'assets/img/fotos/autoclave-luvas.webp'],
   ['04', 'Armazenamento', 'Pacotes identificados e organizados até o uso.', 'assets/img/fotos/cme-pacotes.webp'],
   ['05', 'Prontuário', 'A parte destacável vai para o registro do paciente.', 'assets/img/fotos/instrumentais-fita.webp'],

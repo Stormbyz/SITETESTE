@@ -17,7 +17,7 @@ window.GM_BANNERS = {
       botao: 'Conheça a grafDENTAL', link: 'produtos/grafdental.html',
       camadas: [
         { img: 'assets/img/indicador/dental-antes.webp', x: 76, y: 70, w: 40, z: 5, rot: 10 },
-        { img: 'assets/img/recorte/x-grafdental-pacote.webp', x: 44, y: 50, w: 58, z: 3, rot: -6 },
+        { img: 'assets/img/recorte/grafdental-pacote-azul.webp', x: 44, y: 50, w: 58, z: 3, rot: -6 },
       ],
       selos: [{ texto: 'Indicador azul para marrom', x: 4, y: 67 }, { texto: 'Conforme RDC 1.002', x: 54, y: 41 }],
     },
@@ -41,7 +41,7 @@ window.GM_BANNERS = {
       tema: 'claro',
       botao: 'Conheça', link: 'produtos/cme-hospitalar/etiquetas-adesivas-para-seringas.html',
       camadas: [
-        { img: 'assets/img/recorte/x-app-seringas-caixa.webp', x: 52, y: 50, w: 88, z: 3, rot: -3 },
+        { img: 'assets/img/recorte/etiquetas-adesivas-para-seringas.webp', x: 52, y: 50, w: 92, z: 3, rot: -3 },
       ],
       selos: [{ texto: 'Conforme ISO 26825', x: 4, y: 78 }],
     },
@@ -59,7 +59,7 @@ window.GM_BANNERS = {
     tema: 'claro',
     camadas: [
       { img: 'assets/img/indicador/dental-antes.webp', x: 76, y: 68, w: 40, z: 5, rot: 10 },
-      { img: 'assets/img/recorte/x-grafdental-pacote.webp', x: 44, y: 50, w: 58, z: 3, rot: -6 },
+      { img: 'assets/img/recorte/grafdental-pacote-azul.webp', x: 44, y: 50, w: 58, z: 3, rot: -6 },
     ],
     selos: [{ texto: 'Conforme RDC 1002', x: 62, y: 14 }],
   },

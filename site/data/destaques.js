@@ -177,7 +177,7 @@ window.GM_DESTAQUES = {
       "name": "Etiqueta grafDENTAL Duplo Uso para Esterilização a Vapor",
       "line": "grafDENTAL",
       "desc": "Etiqueta com indicador químico Tipo 1 para a autoclave do consultório, conforme a RDC 1002. O indicador muda de azul para marrom após o processo.",
-      "img": "assets/img/recorte/etiqueta-grafdental-duplo-uso-esterilizacao-a-vapor.webp",
+      "img": "assets/img/recorte/grafdental-pacote-azul-produto.webp",
       "url": "produtos/grafdental/etiqueta-grafdental-duplo-uso-esterilizacao-a-vapor.html",
       "pontos": [
         {
