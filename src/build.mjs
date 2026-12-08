@@ -234,7 +234,7 @@ const indicatorSim = (r, compact = false, azul = false) => `
 // Antes e depois do indicador químico na página do produto (arrastar na horizontal)
 const INDICATOR = {
   'etiqueta-duplo-uso-para-esterilizacao-a-vapor': { a: 'assets/img/indicador/cme-antes.webp', b: 'assets/img/indicador/cme-depois.webp', ca: 'Rosa', cb: 'Marrom', mode: 'fade', txt: 'A faixa do indicador químico Tipo 1 sai da fábrica rosa e fica marrom depois do ciclo a vapor.' },
-  'etiqueta-grafdental-duplo-uso-esterilizacao-a-vapor': { a: 'assets/img/indicador/dental-antes.webp', b: 'assets/img/indicador/dental-depois.webp', ca: 'Azul', cb: 'Marrom', txt: 'Na grafDENTAL, a faixa do indicador muda de azul para marrom depois da autoclave.' },
+  'etiqueta-grafdental-duplo-uso-esterilizacao-a-vapor': { a: 'assets/img/indicador/grafdental-vapor-antes.webp', b: 'assets/img/indicador/grafdental-vapor-depois.webp', ca: 'Azul', cb: 'Marrom', mode: 'fade', txt: 'Na grafDENTAL, a faixa do indicador muda de azul para marrom depois da autoclave.' },
   'etiqueta-duplo-uso-grafdental': { a: 'assets/img/indicador/dental-antes.webp', b: 'assets/img/indicador/dental-depois.webp', ca: 'Azul', cb: 'Marrom', txt: 'Na grafDENTAL, a faixa do indicador muda de azul para marrom depois da autoclave.' },
 };
 const beforeAfter = (r, d) => `
@@ -242,9 +242,9 @@ const beforeAfter = (r, d) => `
   <div class="reveal"><p class="box-tag">Indicador químico Tipo 1</p><h2 class="h2">Veja a mudança de cor <strong>antes e depois do processo.</strong></h2><p class="muted">${d.txt} Arraste a linha para comparar.</p>
     <ul class="ba-legend"><li><i style="background:${d.ca === 'Rosa' ? '#F08C9B' : '#4080D6'}"></i>${d.ca}: antes do processo</li><li><i style="background:#5C2612"></i>${d.cb}: processo concluído</li></ul></div>
   <div class="ba reveal${d.mode === 'fade' ? ' ba-fade' : ''}" data-ba style="--p:50%">
-    <img src="${r(d.a)}" alt="Etiqueta antes do processo" class="ba-a">
-    <div class="ba-b-wrap"><img src="${r(d.b)}" alt="Etiqueta depois do processo" class="ba-b"></div>
-    <div class="ba-line" aria-hidden="true"><span>Depois</span><span>Antes</span></div>
+    <img src="${r(d.b)}" alt="Etiqueta depois do processo" class="ba-a">
+    <div class="ba-b-wrap"><img src="${r(d.a)}" alt="Etiqueta antes do processo" class="ba-b"></div>
+    <div class="ba-line" aria-hidden="true"><span>Antes</span><span>Depois</span></div>
     <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Comparar antes e depois do processo">
   </div>
 </div></section>`;

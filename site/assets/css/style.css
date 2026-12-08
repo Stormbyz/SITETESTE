@@ -1309,3 +1309,6 @@ input.invalid, select.invalid, textarea.invalid { border-color: #D2553F; }
 .fitas-sel b { color: var(--ink); }
 .fitas-folha { margin: 0; font-size: .8rem; color: var(--ink-2); }
 .fitas-folha b { color: var(--ink); font-weight: 600; }
+/* Antes à esquerda (laranja), Depois à direita (marrom) */
+.ba-line span:first-child { background: var(--btn); }
+.ba-line span:last-child { background: #5C2612; }
