@@ -4,7 +4,7 @@ window.GM_CONFIG = {
   "email": "comercial@grafmed.ind.br",
   "phone": "+55 (11) 2777-5001",
   "phoneHref": "+551127775001",
-  "address": "R. Horácio Vergueiro Rudge, 495, Casa Verde, São Paulo/SP, CEP 02512-060",
+  "address": "R. Horácio Vergueiro Rudge, 495, CEP 02512-060 | Casa Verde - São Paulo / SP",
   "mapEmbed": "",
   "instagram": "https://www.instagram.com/grafmed.oficial/",
   "linkedin": "https://www.linkedin.com/company/grafmed/",

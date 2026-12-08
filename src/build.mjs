@@ -282,7 +282,7 @@ function layout({ path, title, desc, body, schema = [], active = '', head = '', 
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${site.url}/assets/img/marca/logo.png">
 <meta property="og:locale" content="pt_BR">
-<meta name="theme-color" content="#FF9100">
+<meta name="theme-color" content="#DB720F">
 <link rel="icon" href="${r('assets/img/favicon.png')}" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -757,7 +757,7 @@ ${pageHero(r, 'contato', { crumbs: [['Contato']], selo: 'Contato', title: 'Fale 
   <div class="contact-side">
     <div class="ch reveal">${ico('phone', 26)}<div><strong>Telefone</strong><a href="tel:${config.phoneHref}">${config.phone}</a></div></div>
     <div class="ch reveal">${ico('mail', 26)}<div><strong>E-mail</strong><a href="mailto:${config.email}">${config.email}</a></div></div>
-    <div class="ch reveal">${ico('pin', 26)}<div><strong>Fábrica</strong><span>${config.address}</span><small class="muted">Novo endereço na Vila Jaguara em breve.</small></div></div>
+    <div class="ch reveal">${ico('pin', 26)}<div><strong>Fábrica</strong><span>${config.address}</span></div></div>
     <div class="ch ch-highlight reveal">${ico('people', 26)}<div><strong>Trabalhe conosco</strong><span>Quer participar do nosso time?</span><a class="link" href="${r('trabalhe-conosco.html')}">Envie seu currículo ${arrow}</a></div></div>
   </div>
 </div></section>

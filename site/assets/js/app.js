@@ -128,22 +128,22 @@
     });
     const dots = $$('[data-dot]', car);
     let i = 0, timer;
-    const DUR = 6500;
+    const DUR = 30000; // 30 s por banner (pedido grafMED)
     car.style.setProperty('--dur', DUR + 'ms');
     const go = (n) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
       dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
+      // reinicia a barra de progresso do indicador atual (também na troca manual)
+      const bar = dots[i] && $('i', dots[i]); if (bar) { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
       car.classList.toggle('light-on', slides[i].classList.contains('hero--light'));
       // Mapa v4 (DC1): fundo sempre branco, sem trocar a cor do banner por slide
       restart();
     };
-    const restart = () => { clearTimeout(timer); if (!reduce && !car.classList.contains('paused')) timer = setTimeout(() => go(i + 1), DUR); };
+    const restart = () => { clearTimeout(timer); timer = setTimeout(() => go(i + 1), DUR); };
     dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.dot)));
     $('[data-next]', car).addEventListener('click', () => go(i + 1));
     $('[data-prev]', car).addEventListener('click', () => go(i - 1));
-    car.addEventListener('mouseenter', () => { car.classList.add('paused'); clearTimeout(timer); });
-    car.addEventListener('mouseleave', () => { car.classList.remove('paused'); restart(); });
     let x0 = null;
     car.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     car.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
