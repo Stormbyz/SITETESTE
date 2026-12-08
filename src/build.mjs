@@ -854,7 +854,7 @@ ${pageHero(r, 'quem-somos', { crumbs: [['Quem somos']], selo: 'Quem somos', titl
     <p>Construímos soluções sólidas e versáteis, uma equipe experiente e homologada e um atendimento reconhecidamente caprichado. Seguimos em expansão para logística, indústria alimentícia, farmacêutica, veterinária, engenharia e construção.</p>
   </div>
   <div class="about-visual reveal">
-    <img src="${r('assets/img/recorte/x-composicao.webp')}" alt="Produtos grafMED: etiquetas, filtros, contêineres e etiquetas para seringas" loading="lazy">
+    <img src="${r('assets/img/recorte/composicao-produtos-grafmed.webp')}" alt="Produtos grafMED: etiquetas, filtros, contêineres e etiquetas para seringas" loading="lazy">
   </div>
 </div></section>
 <section class="numbers">

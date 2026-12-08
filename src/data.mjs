@@ -57,7 +57,7 @@ export const lines = [
 
 export const extras = [
   { slug: 'conversao-materia-prima', chip: 'CONVERSÃO', name: 'Conversão de Matéria-Prima', short: 'Você envia o material, a gente converte.', img: 'assets/img/icone-conversao.svg', cardImg: 'assets/img/processo-conversao.webp' },
-  { slug: 'projetos', chip: 'P&D', name: 'Projetos sob medida', short: 'Não encontrou no site? A grafMED desenvolve.', img: 'assets/img/recorte/x-composicao-card.webp' },
+  { slug: 'projetos', chip: 'P&D', name: 'Projetos sob medida', short: 'Não encontrou no site? A grafMED desenvolve.', img: 'assets/img/recorte/composicao-produtos-grafmed-card.webp' },
 ];
 
 export const faqs = {
