@@ -292,7 +292,8 @@ function layout({ path, title, desc, body, schema = [], active = '', head = '', 
 <meta property="og:image" content="${site.url}/assets/img/marca/logo.png">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#DB720F">
-<link rel="icon" href="${r('assets/img/favicon.png')}" type="image/png">
+<link rel="icon" href="${r('assets/img/favicon.png')}?v=2" type="image/png">
+<link rel="apple-touch-icon" href="${r('assets/img/apple-touch-icon.png')}?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${r('assets/css/style.css')}${ver('assets/css/style.css')}">
