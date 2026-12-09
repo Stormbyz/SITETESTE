@@ -99,9 +99,11 @@
     if (START === PINK) {
       const base = (($('script[src*="scenes.js"]') || {}).src || '').replace(/assets\/js\/scenes\.js.*$/, '');
       const load = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = base + src; });
-      Promise.all([load('assets/img/indicador/cme-antes.webp'), load('assets/img/indicador/cme-depois.webp')]).then(([a, b]) => {
-        [[pinkCv, a], [brownCv, b]].forEach(([cv, im]) => { const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); });
-        SX = 32; strip.width = Math.round(LABEL.W * 56 / 673);
+      Promise.all([load('assets/img/indicador/cme-v2-antes.webp'), load('assets/img/indicador/cme-v2-depois.webp')]).then(([a, b]) => {
+        // encaixa a arte sem distorcer (centralizada na altura)
+        const k = LABEL.W / a.naturalWidth, dh = a.naturalHeight * k, dy = (LABEL.H - dh) / 2;
+        [[pinkCv, a], [brownCv, b]].forEach(([cv, im]) => { const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, dy, LABEL.W, dh); });
+        SX = Math.round(32 * k); strip.width = Math.round(46 * k) + 40;
         onArt();
       }).catch(() => {});
     }

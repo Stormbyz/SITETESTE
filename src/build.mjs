@@ -242,7 +242,7 @@ const indicatorSim = (r, compact = false, azul = false) => `
 
 // Antes e depois do indicador químico na página do produto (arrastar na horizontal)
 const INDICATOR = {
-  'etiqueta-duplo-uso-para-esterilizacao-a-vapor': { a: 'assets/img/indicador/cme-antes.webp', b: 'assets/img/indicador/cme-depois.webp', ca: 'Rosa', cb: 'Marrom', mode: 'fade', txt: 'A faixa do indicador químico Tipo 1 sai da fábrica rosa e fica marrom depois do ciclo a vapor.' },
+  'etiqueta-duplo-uso-para-esterilizacao-a-vapor': { a: 'assets/img/indicador/cme-v2-antes.webp', b: 'assets/img/indicador/cme-v2-depois.webp', ca: 'Rosa', cb: 'Marrom', mode: 'fade', txt: 'A faixa do indicador químico Tipo 1 sai da fábrica rosa e fica marrom depois do ciclo a vapor.' },
   'etiqueta-grafdental-duplo-uso-esterilizacao-a-vapor': { a: 'assets/img/indicador/grafdental-vapor-antes.webp', b: 'assets/img/indicador/grafdental-vapor-depois.webp', ca: 'Azul', cb: 'Marrom', mode: 'fade', txt: 'Na grafDENTAL, a faixa do indicador muda de azul para marrom depois da autoclave.' },
   'etiqueta-duplo-uso-grafdental': { a: 'assets/img/indicador/dental-antes.webp', b: 'assets/img/indicador/dental-depois.webp', ca: 'Azul', cb: 'Marrom', mode: 'fade', txt: 'Na grafDENTAL, a faixa do indicador muda de azul para marrom depois da autoclave.' },
 };
