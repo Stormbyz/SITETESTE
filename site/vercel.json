@@ -181,11 +181,6 @@
       "permanent": true
     },
     {
-      "source": "/product-page/etiquetas-para-personalizar",
-      "destination": "/produtos/cme-hospitalar/etiquetas-para-personalizar.html",
-      "permanent": true
-    },
-    {
       "source": "/product-page/fita-fixadora-fecho-de-contato-velcro",
       "destination": "/produtos/conversao-materia-prima/fita-fixadora-fecho-de-contato-velcro.html",
       "permanent": true

@@ -111,7 +111,7 @@ const lineCard = (l, r, i) => `
   </div>
 </article>`;
 
-const sealImg = (r, size = 84, label = 'ORIGINAL') => `<span class="seal" style="--s:${size}px" aria-hidden="true"><img src="${r('assets/img/marca/logo.webp')}" alt=""><b>${label}</b></span>`;
+const sealImg = (r, size = 84, label = 'ORIGINAL') => label === 'ORIGINAL' ? `<span class="seal seal-art" style="--s:${size}px" aria-hidden="true"><img src="${r('assets/img/marca/selo-original.webp')}" alt=""></span>` : `<span class="seal" style="--s:${size}px" aria-hidden="true"><img src="${r('assets/img/marca/logo.webp')}" alt=""><b>${label}</b></span>`;
 const originalCallout = (r, txt = 'Produtos grafMED e grafDENTAL saem da fábrica com o selo Original. Exigir o original protege o paciente.') => `
 <aside class="original reveal">
   ${sealImg(r)}

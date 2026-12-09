@@ -1322,3 +1322,7 @@ input.invalid, select.invalid, textarea.invalid { border-color: #D2553F; }
 .seringas .fitas-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 .seringas .fita-sw { width: 46px; height: 14px; border-radius: 3px; }
 .seringas .fita-txt b { white-space: normal; }
+
+/* selo Original grafMED (arte provisória) */
+.seal.seal-art, .original .seal.seal-art { background: none; border: 0; box-shadow: none; }
+.seal.seal-art img { width: 100%; margin: 0; }
