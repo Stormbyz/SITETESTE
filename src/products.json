@@ -509,42 +509,6 @@
   ]
  },
  {
-  "id": "etiqueta-n95-para-esterilizacao-de-mascara",
-  "line": "cme-hospitalar",
-  "name": "Etiqueta N95 para esterilização de máscara",
-  "short": "Indicador de processo Tipo 1 para esterilizar máscaras N95 de uso individual na falta de EPIs. Não pode ser usada por outro profissional após a esterilização.",
-  "tabs": [
-   [
-    "Uso",
-    "Esterilização em VPPH e rastreabilidade de máscaras N95."
-   ],
-   [
-    "Características",
-    "Com indicador de Processo Tipo 1;\nSem celulose, ideal para esterilização VPPH(Vapor/Plasma Peróxido de Hidrogênio);\nSuporta a temperatura de processo."
-   ],
-   [
-    "Diferenciais",
-    "Desenvolvida sob demanda etiquetas com a logomarca da Instituição da Saúde, medidas e suas especificações."
-   ],
-   [
-    "Registro M.S.",
-    "Produto isento de registro no M.S. Conforme RDC 185/2001 e enquadramento sanitário como, Produtos não considerados produtos para a saúde."
-   ]
-  ],
-  "img": "assets/img/recorte/etiqueta-n95-para-esterilizacao-de-mascara.webp",
-  "featured": false,
-  "tags": [
-   "VPPH",
-   "Vapor"
-  ],
-  "source": "https://www.grafmed.ind.br/product-page/etiqueta-n95-para-esterilização-de-máscara",
-  "imgs": [
-   "assets/img/recorte/etiqueta-n95-para-esterilizacao-de-mascara.webp",
-   "assets/img/galeria/etiqueta-n95-para-esterilizacao-de-mascara-1.webp",
-   "assets/img/galeria/etiqueta-n95-para-esterilizacao-de-mascara-2.webp"
-  ]
- },
- {
   "id": "etiqueta-duplo-uso-para-etiquetadoras",
   "line": "cme-hospitalar",
   "name": "Etiqueta Duplo uso para Etiquetadoras",
