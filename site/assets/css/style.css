@@ -1317,3 +1317,8 @@ input.invalid, select.invalid, textarea.invalid { border-color: #D2553F; }
 .hero-in > *, .product-in > *, .week > *, .ind-in > *, .two > *, .two-col > *, .contact > *, .quote > * { min-width: 0; }
 .week-body .selo { max-width: 100%; }
 @media (max-width: 560px) { .week-body .selo { font-size: .8rem; } }
+
+/* Etiquetas para seringas: lista de classes (nomes longos) */
+.seringas .fitas-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.seringas .fita-sw { width: 46px; height: 14px; border-radius: 3px; }
+.seringas .fita-txt b { white-space: normal; }

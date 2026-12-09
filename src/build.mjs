@@ -533,6 +533,21 @@ const fitaPicker = () => `
   <p class="fitas-folha"><b>Cada folha contém 308 fitas:</b> ${fitaFolha.join(' · ')}</p>
 </div>`;
 
+// Etiquetas para seringas: classes de medicamentos e cores padronizadas (ABNT NBR ISO 26825)
+const SERINGA_CLASSES = [
+  ['Agentes Indutores', '#F6D515'], ['Benzodiazepínicos / Antagonistas', '#EB7D0E'], ['Opióide / Antagonistas', '#7BC8E2'],
+  ['Relaxantes Musculares / Antagonistas', '#E3342F'], ['Anticolinérgicos', '#A4DB6E'], ['Antieméticos', '#D8CBA5'],
+  ['Anestésicos Locais', '#D9D9D8'], ['Vasopressores / Antagonistas', '#D0A4C9'], ['Tranquilizantes', '#E8C182'],
+  ['Antibióticos', '#C6C37D'], ['Analgésicos', '#EDC6CB'], ['Corticóides', '#C2B3C2'], ['Outros / Diversos', '#FFFFFF'],
+];
+const seringaPicker = () => `
+<div class="fitas seringas" data-fitas>
+  <span class="lbl">Classes de medicamentos e cores (ISO 26825)</span>
+  <div class="fitas-grid" role="radiogroup" aria-label="Classe do medicamento">${SERINGA_CLASSES.map(([nome, cor], i) => `<label class="fita-opt"><input type="radio" name="medida" value="${nome}"${i === 0 ? ' checked' : ''}><span class="fita-sw" style="--c:${cor}" aria-hidden="true"></span><span class="fita-txt"><b>${nome}</b></span></label>`).join('')}</div>
+  <p class="fitas-sel">Selecionada: <b data-fita-sel>${SERINGA_CLASSES[0][0]}</b></p>
+  <p class="fitas-folha"><b>Etiqueta 40 × 12 mm</b> · caixa com 500 unidades · aceita anotação com caneta esferográfica</p>
+</div>`;
+
 // PRODUTOS (páginas individuais)
 for (const p of products) {
   const l = lineBy(p.line);
@@ -593,7 +608,7 @@ for (const p of products) {
       <h1 class="h2">${esc(p.name)}</h1>
       <p class="lead dark">${esc(p.short)}</p>
       ${measures.length ? `<div class="measures"><span class="lbl">Medidas disponíveis</span><div class="chips" role="radiogroup" aria-label="Medida">${measures.map((m, i) => `<label class="chip"><input type="radio" name="medida" value="${esc(m)}"${i === 0 ? ' checked' : ''}><span>${esc(m)}</span></label>`).join('')}</div></div>` : ''}
-      ${p.id === 'fita-identificadora-para-instrumental-cirurgico' ? fitaPicker() : ''}
+      ${p.id === 'fita-identificadora-para-instrumental-cirurgico' ? fitaPicker() : ''}${p.id === 'etiquetas-adesivas-para-seringas' ? seringaPicker() : ''}
       <div class="buy">
         <div class="qty" data-qty><button type="button" aria-label="Diminuir quantidade" data-dec>−</button><input type="number" min="1" value="1" aria-label="Quantidade" data-qty-input><button type="button" aria-label="Aumentar quantidade" data-inc>+</button></div>
         <button class="btn btn-dark" type="button" data-add='${addPayload(p)}' data-add-detail>+ Adicionar ao orçamento</button>
