@@ -464,7 +464,7 @@ ${homeHero(r)}
   </div>
 </section>
 
-${indicatorSim(r)}
+${beforeAfter(r, INDICATOR['etiqueta-duplo-uso-para-esterilizacao-a-vapor'])}
 
 <section class="numbers">
   <div class="wrap">
@@ -516,7 +516,7 @@ ${l.original ? `<div class="wrap">${originalCallout(r)}</div>` : ''}
   <div class="pgrid">${items.map((p, i) => productCard(p, r, i)).join('')}</div>
   <div class="custom-note reveal">${ico('chat', 30)}<div><strong>Precisa de outra medida ou formato?</strong><p>Mostramos aqui os produtos de linha. Para medida personalizada, fale com o especialista.</p></div>${wa(`Olá! Preciso de uma medida personalizada na linha ${l.name}.`, `Falar com o especialista ${arrow}`, 'btn btn-outline', 'data-track="whatsapp"')}</div>
 </div></section>
-${l.slug === 'cme-hospitalar' || l.slug === 'grafdental' ? indicatorSim(r, true, l.slug === 'grafdental') : ''}
+${l.slug === 'cme-hospitalar' ? beforeAfter(r, INDICATOR['etiqueta-duplo-uso-para-esterilizacao-a-vapor']) : l.slug === 'grafdental' ? beforeAfter(r, INDICATOR['etiqueta-grafdental-duplo-uso-esterilizacao-a-vapor']) : ''}
 ${l.norms.length ? `<section class="section section-tight"><div class="wrap"><div class="norms reveal">${ico('shield', 34)}<div><h2 class="h4">Conformidade</h2><p>Produtos desenvolvidos para apoiar a rastreabilidade e a conformidade do seu processo.</p></div><ul>${l.norms.map((n) => `<li>${n}</li>`).join('')}</ul><a class="link" href="${r('qualidade.html')}">Qualidade e certificações ${arrow}</a></div></div></section>` : ''}
 ${clientsBlock(r)}
 `,

@@ -208,32 +208,16 @@
 </section>
 
 
-<section class="section ind-sec" data-ind3d>
-  <div class="wrap ind-in">
-    <div class="ind-copy reveal">
-      <p class="box-tag">Indicador químico Tipo 1</p>
-      <h2 class="h2">Entenda como funciona <strong>a mudança de cor na esterilização.</strong></h2>
-      <p class="muted">A faixa indicadora da etiqueta grafMED sai da fábrica rosa e fica marrom depois do ciclo a vapor. Arraste a barra da autoclave e veja a faixa mudar de cor.</p>
-      <div class="ind-panel">
-        <div class="ind-row"><span>Autoclave a vapor</span><b data-ind-temp>25 °C</b></div>
-        <div class="ind-bar ind-drag" data-track><i data-ind-bar></i><button class="pull" type="button" data-pull role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Arraste para a direita para simular a esterilização"><span class="pull-grip" aria-hidden="true"></span>Arraste</button></div>
-        <div class="ind-legend"><span><i class="sw sw-pink"></i>Rosa: antes do processo</span><span><i class="sw sw-brown"></i>Marrom: processo concluído</span></div>
-        <p class="ind-status" data-ind-status aria-live="polite">Arraste o controle para a direita para iniciar o ciclo a vapor.</p>
-        <div class="ind-actions"><button class="btn btn-primary btn-sm" type="button" data-ind-play>Simular ciclo completo</button><button class="btn btn-outline btn-sm" type="button" data-ind-reset>Reiniciar</button></div>
-      </div>
-    </div>
-    <div class="ind-visual reveal">
-      <div class="ind-stage" data-ind-stage>
-        <div class="ind-tools" role="group" aria-label="Zoom da etiqueta">
-          <button type="button" data-zoom-in aria-label="Aproximar">+</button>
-          <button type="button" data-zoom-out aria-label="Afastar">−</button>
-          <button type="button" class="wide" data-focus>Ver o indicador de perto</button>
-        </div>
-        <p class="ind-hint">Arraste para girar · role ou use + e − para aproximar</p>
-      </div>
-    </div>
+<section class="section ba-sec"><div class="wrap ba-in">
+  <div class="reveal"><p class="box-tag">Indicador químico Tipo 1</p><h2 class="h2">Veja a mudança de cor <strong>antes e depois do processo.</strong></h2><p class="muted">A faixa do indicador químico Tipo 1 sai da fábrica rosa e fica marrom depois do ciclo a vapor. Arraste a linha para comparar.</p>
+    <ul class="ba-legend"><li><i style="background:#F08C9B"></i>Rosa: antes do processo</li><li><i style="background:#5C2612"></i>Marrom: processo concluído</li></ul></div>
+  <div class="ba reveal ba-fade" data-ba style="--p:50%">
+    <img src="assets/img/indicador/cme-v2-depois.webp" alt="Etiqueta depois do processo" class="ba-a">
+    <div class="ba-b-wrap"><img src="assets/img/indicador/cme-v2-antes.webp" alt="Etiqueta antes do processo" class="ba-b"></div>
+    <div class="ba-line" aria-hidden="true"><span>Antes</span><span>Depois</span></div>
+    <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Comparar antes e depois do processo">
   </div>
-</section>
+</div></section>
 
 <section class="numbers">
   <div class="wrap">
