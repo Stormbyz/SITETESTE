@@ -536,7 +536,7 @@ const fitaPicker = () => `
 // Etiquetas para seringas: classes de medicamentos e cores padronizadas (ABNT NBR ISO 26825)
 const SERINGA_CLASSES = [
   ['Agentes Indutores', '#F6D515'], ['Benzodiazepínicos / Antagonistas', '#EB7D0E'], ['Opióide / Antagonistas', '#7BC8E2'],
-  ['Relaxantes Musculares / Antagonistas', '#E3342F'], ['Anticolinérgicos', '#A4DB6E'], ['Antieméticos', '#D8CBA5'],
+  ['Relaxantes Musculares / Antagonistas', '#EA282C'], ['Anticolinérgicos', '#A4DB6E'], ['Antieméticos', '#D8CBA5'],
   ['Anestésicos Locais', '#D9D9D8'], ['Vasopressores / Antagonistas', '#D0A4C9'], ['Tranquilizantes', '#E8C182'],
   ['Antibióticos', '#C6C37D'], ['Analgésicos', '#EDC6CB'], ['Corticóides', '#C2B3C2'], ['Outros / Diversos', '#FFFFFF'],
 ];
