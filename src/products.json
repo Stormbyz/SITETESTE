@@ -42,7 +42,7 @@
    ],
    [
     "Diferenciais",
-    "Medidas de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Medidas de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-de-fracionamento.webp",
@@ -102,7 +102,7 @@
    ],
    [
     "Diferenciais",
-    "Aplicação de logomarca e medidas especiais de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Aplicação de logomarca e medidas especiais de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/data-de-fabricacao-validade-delivery.webp",
@@ -130,7 +130,7 @@
    ],
    [
     "Diferenciais",
-    "Aplicação de logomarca e medidas especiais de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Aplicação de logomarca e medidas especiais de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-data-de-validade-delivery.webp",
@@ -157,7 +157,7 @@
    ],
    [
     "Diferenciais",
-    "Aplicação de logomarca e medidas especiais de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Aplicação de logomarca e medidas especiais de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-lacre-de-garantia-para-delivery.webp",
@@ -185,7 +185,7 @@
    ],
    [
     "Diferenciais",
-    "Aplicação de logomarca e medidas especiais de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Aplicação de logomarca e medidas especiais de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-adesiva-o-s-delivery.webp",
@@ -213,7 +213,7 @@
    ],
    [
     "Diferenciais",
-    "Aplicação de logomarca e medidas especiais de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Aplicação de logomarca e medidas especiais de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-qr-code-para-delivery.webp",
@@ -229,19 +229,19 @@
   "id": "etiqueta-colorida-para-esterilizacao",
   "line": "cme-hospitalar",
   "name": "Etiqueta Colorida para Esterilização",
-  "short": "Etiqueta colorida duplo uso para esterilização a vapor, com indicador químico Tipo 1 e aba lateral de fácil remoção.",
+  "short": "Etiqueta colorida duplo uso para esterilização a vapor ou VPPH, com indicador químico Tipo 1 e aba lateral de fácil remoção.",
   "tabs": [
    [
     "Uso",
-    "Identificar os materiais que foram para esterilização autoclave com informações detalhadas de processo. Dados na etiqueta podem ser formatados de acordo com as necessidades do cliente. Ideial para organizar CME ou clínicas que necessitam de cores diferentes para identificar OPME, instrumentais, caixas particulares, etc"
+    "Identificar os materiais que foram para esterilização autoclave com informações detalhadas de processo. Dados na etiqueta podem ser formatados de acordo com as necessidades do cliente. Ideal para organizar CME ou clínicas que necessitam de cores diferentes para identificar OPME, instrumentais, caixas particulares, etc"
    ],
    [
     "Características",
-    "Tarja com indicador químico de processo para esterilização a vapor Tipo 1(“ROSE/VERMELHO”: tinta especial termocrômica para autoclave Vapor);\nEtiqueta Colorida Duplo Uso: vem com dupla camada de adesivos, uma para fixar na embalagem a ser esterilizada e outra que será destacada após a esterilização para registro em prontuário. Adesivo desenvolvido para suportar a temperatura do processo;\nMatéria prima apropriada para processo de esterilização Vapor;\nPode ser fixada em qualquer tipo de embalagem como as de tecido, SMS, papel grau cirúrgico, etc"
+    "Tarja com indicador químico de processo para esterilização a vapor Tipo 1(“ROSE/VERMELHO”: tinta especial termocrômica para autoclave Vapor);\nEtiqueta Colorida Duplo Uso: vem com dupla camada de adesivos, uma para fixar na embalagem a ser esterilizada e outra que será destacada após a esterilização para registro em prontuário. Adesivo desenvolvido para suportar a temperatura do processo;\nMatéria-prima apropriada para o processo de esterilização a vapor;\nTambém disponível para esterilização VPPH (peróxido de hidrogênio), com indicador que muda de vermelho para amarelo;\nPode ser fixada em qualquer tipo de embalagem como as de tecido, SMS, papel grau cirúrgico, etc"
    ],
    [
     "Diferenciais",
-    "As etiquetas coloridas são muito versáteis e úteis no dia a dia.\nVantagens:\nMelhor identificação de OPME (Órteses, Próteses e Materiais Especiais);\nDurante a esterilização, o material é rapidamente localizado e identificado;\nMateriais particulares dos cirurgiões também podem ser identificados por cor, agilizando a localização e identificação;\nMuito útil em uma rede Hospitalar onde há uma única Central de Material e Esterilização."
+    "As etiquetas coloridas são muito versáteis e úteis no dia a dia.\nVantagens:\nMelhor identificação de OPME (Órteses, Próteses e Materiais Especiais);\nDurante a esterilização, o material é rapidamente localizado e identificado;\nMateriais particulares dos cirurgiões também podem ser identificados por cor, agilizando a localização e identificação;\nMuito útil em uma rede Hospitalar onde há uma única Central de Material e Esterilização.\nDisponível em duas versões: impressa com os dados do processo ou sem impressão, apenas com o indicador químico. As duas versões têm a dupla camada adesiva."
    ],
    [
     "Registro M.S.",
@@ -251,7 +251,8 @@
   "img": "assets/img/recorte/etiqueta-colorida-para-esterilizacao.webp",
   "featured": false,
   "tags": [
-   "Vapor"
+   "Vapor",
+   "VPPH"
   ],
   "source": "https://www.grafmed.ind.br/product-page/etiqueta-colorida-para-esterilização",
   "imgs": [
@@ -278,7 +279,7 @@
    ],
    [
     "Diferenciais",
-    "Medidas de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Medidas de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-de-despacho-e-entrega.webp",
@@ -302,11 +303,11 @@
    ],
    [
     "Características",
-    "Desenvolvida especificamente para processos de esterilização a baixa temperatura, esta etiqueta é a solução ideal para identificar e rastrear materiais em autoclaves VPPH.\nFabricada com matéria-prima sintética (sem celulose) para evitar qualquer interferência no processo, ela possui um indicador químico Tipo 1 que muda sua coloração de rosa/vermelho para amarelo após a exposição ao agente esterilizante, fornecendo uma confirmação visual imediata e inequívoca do processamento.[1, 1] Sua tecnologia de dupla camada adesiva permite que a etiqueta seja fixada na embalagem antes do ciclo e, posteriormente, removida e colada no prontuário do paciente ou no registro de controle, garantindo uma rastreabilidade completa e sem falhas."
+    "Desenvolvida especificamente para processos de esterilização a baixa temperatura, esta etiqueta é a solução ideal para identificar e rastrear materiais em autoclaves VPPH.\nFabricada com matéria-prima sintética (sem celulose) para evitar qualquer interferência no processo, ela possui um indicador químico Tipo 1 que muda sua coloração de rosa/vermelho para amarelo após a exposição ao agente esterilizante, fornecendo uma confirmação visual imediata e inequívoca do processamento. Sua tecnologia de dupla camada adesiva permite que a etiqueta seja fixada na embalagem antes do ciclo e, posteriormente, removida e colada no prontuário do paciente ou no registro de controle, garantindo uma rastreabilidade completa e sem falhas."
    ],
    [
     "Diferenciais",
-    "Medidas de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Medidas de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem.\nDisponível em duas versões: impressa com os dados do processo ou sem impressão, apenas com o indicador químico. As duas têm a dupla camada adesiva."
    ],
    [
     "Medidas e formatos",
@@ -351,7 +352,7 @@
    ],
    [
     "Diferenciais",
-    "Medidas de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Medidas de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-dupla-camada-adesiva-duplo-uso.webp",
@@ -378,7 +379,7 @@
    ],
    [
     "Diferenciais",
-    "Medidas de acordo com as necessidade do cliente. Pode ser usada em qualquer tipo de embalagem.\nNão encontrou a medida que precisa? Consulte sobre formatos customizados. Nossa equipe de especialistas está pronta para desenvolver a solução ideal para sua operação."
+    "Medidas de acordo com as necessidades do cliente. Pode ser usada em qualquer tipo de embalagem.\nDisponível em duas versões: impressa com os dados do processo ou sem impressão, apenas com o indicador químico. As duas têm a dupla camada adesiva.\nNão encontrou a medida que precisa? Consulte sobre formatos customizados. Nossa equipe de especialistas está pronta para desenvolver a solução ideal para sua operação."
    ],
    [
     "Medidas e formatos",
@@ -413,15 +414,15 @@
   "tabs": [
    [
     "Uso",
-    "Etiqueta para informação de material."
+    "Identificar e rastrear os materiais que passaram pela desinfecção na CME."
    ],
    [
     "Características",
-    "Etiqueta duplo uso com aba lateral para fácil remoção e legenda indicativa;\nSuporta a temperatura de processo, resiste até 80 °C."
+    "Etiqueta duplo uso: a primeira camada fica fixada no material e a segunda é destacada para o registro de controle ou prontuário;\nAba lateral para fácil remoção e legenda indicativa;\nSuporta a temperatura de processo, resiste até 80 °C."
    ],
    [
     "Diferenciais",
-    "Caso a CME não esteja preparada para imprimir os dados necessários na etiqueta podemos produzi-las com os principais campos para serem preenchidos manualmente."
+    "Disponível em dois modelos:\nFaixa vermelha \"Material Desinfectado\" com o restante da etiqueta em branco, para impressão dos dados na própria CME;\nPré-impressa, com os principais campos (data da desinfecção, validade, descrição do material, quantidade de peças e responsável) para preenchimento manual."
    ],
    [
     "Registro M.S.",
@@ -446,7 +447,7 @@
   "tabs": [
    [
     "Uso",
-    "Identificar os materiais que foram para esterilização autoclave com informações detalhadas de processo. Dados na etiqueta podem ser formatados de acordo com as necessidades do cliente. Ideial para organizar CME ou clínicas que necessitam de cores diferentes para identificar OPME, instrumentais, caixas particulares, etc"
+    "Identificar os materiais que foram para esterilização autoclave com informações detalhadas de processo. Dados na etiqueta podem ser formatados de acordo com as necessidades do cliente. Ideal para organizar CME ou clínicas que necessitam de cores diferentes para identificar OPME, instrumentais, caixas particulares, etc"
    ],
    [
     "Características",
@@ -462,7 +463,7 @@
    ],
    [
     "Especificações técnicas",
-    "Característica :: Especificação\nMétodo de Esterilização :: VPPH\nIndicador Químico :: Tipo 1\nMudança de Cor :: De Rosa/Vermelho para Amarelo\nTemperatura Suportada :: Até 80ºC\nAdesivo :: Sintético, isento de celulose\nMedidas Padrão :: 25mm x 26mm e 26mm x 28mm"
+    "Característica :: Especificação\nMétodo de Esterilização :: VPPH\nIndicador Químico :: Tipo 1\nMudança de Cor :: De Rosa/Vermelho para Amarelo\nTemperatura Suportada :: Até 80ºC\nMaterial :: Sintético, isento de celulose\nAdesivo :: Suporta esterilização VPPH\nMedidas Padrão :: 25mm x 26mm e 26mm x 28mm"
    ],
    [
     "Registro M.S.",
@@ -496,7 +497,7 @@
    ],
    [
     "Diferenciais",
-    "Aplicação de logomarca e medidas especiais de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Aplicação de logomarca e medidas especiais de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-lacre-de-seguranca.webp",
@@ -512,12 +513,12 @@
  {
   "id": "etiqueta-duplo-uso-para-etiquetadoras",
   "line": "cme-hospitalar",
-  "name": "Etiqueta Duplo uso para Etiquetadoras",
+  "name": "Etiqueta Duplo Uso para Etiquetadoras",
   "short": "Agilize a identificação de materiais em sua CME com nossas etiquetas para etiquetadoras.",
   "tabs": [
    [
     "Uso",
-    "Identificar os materiais que foram para esterilização autoclave com informações detalhadas de processo. Dados na etiqueta podem ser formatados de acordo com as necessidades do cliente. Ideial para organizar CME ou clínicas que necessitam de cores diferentes para identificar OPME, instrumentais, caixas particulares, etc"
+    "Identificar os materiais que foram para esterilização autoclave com informações detalhadas de processo. Dados na etiqueta podem ser formatados de acordo com as necessidades do cliente. Ideal para organizar CME ou clínicas que necessitam de cores diferentes para identificar OPME, instrumentais, caixas particulares, etc"
    ],
    [
     "Características",
@@ -571,7 +572,7 @@
    ],
    [
     "Diferenciais",
-    "Medidas de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Medidas de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-para-multiplas-checagens.webp",
@@ -598,7 +599,7 @@
    ],
    [
     "Diferenciais",
-    "Aplicação de logomarca e medidas especiais de acordo com às necessidade do cliente."
+    "Aplicação de logomarca e medidas especiais de acordo com às necessidades do cliente."
    ]
   ],
   "img": "assets/img/recorte/etiqueta-validade-congelados.webp",
@@ -638,7 +639,7 @@
    ],
    [
     "Registro M.S.",
-    "As etiquetas adesivas grafMED são desenvolvidas de acordo coma ABNT NBR ISO 26825:2021.\nProduto isento de Registro da M.S, produto não considerado produto para saúde."
+    "As etiquetas adesivas grafMED são desenvolvidas de acordo com a ABNT NBR ISO 26825:2021.\nProduto isento de Registro da M.S, produto não considerado produto para saúde."
    ]
   ],
   "img": "assets/img/recorte/etiquetas-adesivas-para-seringas.webp",
@@ -654,7 +655,7 @@
  {
   "id": "etiquetas-para-personalizar",
   "line": "cme-hospitalar",
-  "name": "Etiquetas para personalizar",
+  "name": "Etiquetas para Personalizar",
   "short": "A grafMED desenvolve mais de 1.000 formatos de etiquetas brancas para todo tipo de aplicações.",
   "tabs": [
    [
@@ -847,7 +848,7 @@
    ],
    [
     "Diferenciais",
-    "Fixação: adesivo ou magnético. Medidas de acordo com às necessidade do cliente. Pode ser usada em qualquer tipo de embalagem."
+    "Fixação: adesivo ou magnético. Medidas de acordo com às necessidades do cliente. Pode ser usada em qualquer tipo de embalagem."
    ]
   ],
   "img": "assets/img/recorte/placas-de-identificacao.webp",
@@ -914,7 +915,7 @@
    ],
    [
     "Registro M.S.",
-    "As etiquetas adesivas grafMED são desenvolvidas de acordo coma ABNT NBR ISO 26825:2021.\nProduto isento de Registro da M.S, não considerado produto para saúde."
+    "As etiquetas adesivas grafMED são desenvolvidas de acordo com a ABNT NBR ISO 26825:2021.\nProduto isento de Registro da M.S, não considerado produto para saúde."
    ]
   ],
   "img": "assets/img/recorte/pulseiras-de-identificacao-hospitalar.webp",
